@@ -803,6 +803,7 @@ footer{border-top:1px solid var(--border);padding:40px 5%}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 </style>
+<script src="/js/bazar-order.js"></script>
 </head>
 <body>
 
@@ -1011,15 +1012,7 @@ function handleInvestForm(e) {
   const role    = (form.querySelector('select')||{}).value||'';
   const about   = (form.querySelector('textarea')||{}).value||'';
   if (!name || !contact) { btn.textContent='⚠️ Заповніть ім\'я та контакт'; setTimeout(()=>btn.textContent='НАДІСЛАТИ ЗАЯВКУ →',2000); return; }
-  const text = '💰 <b>ІНВЕСТОР/ПАРТНЕР</b>\n━━━━━━━━━━━━━━━━\n'
-    + '👤 <b>Ім\'я:</b> ' + name + '\n'
-    + '📞 <b>Контакт:</b> ' + contact.trim() + '\n'
-    + (role?'📋 <b>Роль:</b> '+role+'\n':'')
-    + '━━━━━━━━━━━━━━━━\n'
-    + (about.trim()?'💬 '+about.trim()+'\n':'')
-    + '━━━━━━━━━━━━━━━━\n'
-    + '🕐 ' + new Date().toLocaleString('uk-UA',{timeZone:'Europe/Kyiv'});
-  _tgBtn(btn, fetch('https://api.telegram.org/bot8699311467:AAFxYGz3v1zW56B9Zpokq8NHl1UW_i1iz5M/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:'-1004471347053',text:text,parse_mode:'HTML'})}), '✅ Заявку надіслано!');
+  _tgBtn(btn, bzOrder('invest', role, {'Імʼя': name, 'Контакт': contact, 'Роль': role, 'Про себе': about}), '✅ Заявку надіслано!');
 }
 </script>
 
@@ -1207,7 +1200,7 @@ function goToTariff() {
 </script>
 
 <script>
-/* ── TG form helper ── */
+/* ── form helper ── */
 function _tgBtn(btn, fetchPromise, okText) {
   btn._orig = btn.textContent;
   btn.disabled = true;
@@ -1232,14 +1225,16 @@ function _tgBtn(btn, fetchPromise, okText) {
     <div style="font-size:13px;color:var(--cream2);margin-bottom:20px">Залиш контакти — допоможемо стартувати на Базарі</div>
     <div class="field"><label>Ваше ім'я / назва бізнесу</label><input type="text" id="seName" placeholder="Іван Петренко / ФОП Петренко"></div>
     <div class="field"><label>Як з вами зв'язатись</label><input type="text" id="seContact" placeholder="тел / email / Telegram — що зручно"></div>
+    <div class="field"><label>Ваш Голосник ID або адреса</label><input type="text" id="seGls" placeholder="ID або адреса у Голоснику"><div style="font-size:11px;color:var(--cream4);margin-top:5px">Для продажу на Базарі потрібен застосунок <a href="https://golosnik.com.ua/" target="_blank" rel="noopener" style="color:var(--amber)">Голосник</a>.</div></div>
     <div class="field"><label>Що продаєте</label><textarea id="seMsg" style="min-height:80px" placeholder="Коротко про товар: овочі, мед, хендмейд, одяг... Чи вже торгуєте у TikTok/Instagram?"></textarea></div>
     <button class="import-seller-btn" id="seSendBtn" style="width:100%;justify-content:center;margin-top:4px" onclick="sendSellerForm()">НАДІСЛАТИ ЗАЯВКУ →</button>
+    <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <p style="font-size:11px;color:var(--cream4);text-align:center;margin-top:10px">Відповідаємо протягом 24 годин</p>
   </div>
 </div>
 <script>
 function openSellerModal(){
-  ['seName','seContact','seMsg'].forEach(function(id){document.getElementById(id).value='';});
+  ['seName','seContact','seGls','seMsg'].forEach(function(id){document.getElementById(id).value='';});
   var b=document.getElementById('seSendBtn');
   b.textContent='НАДІСЛАТИ ЗАЯВКУ →'; b.style.background=''; b.style.color=''; b.disabled=false;
   document.getElementById('sellerModal').style.display='flex';
@@ -1248,17 +1243,12 @@ function closeSellerModal(){document.getElementById('sellerModal').style.display
 function sendSellerForm(){
   var name=document.getElementById('seName').value.trim();
   var contact=document.getElementById('seContact').value.trim();
+  var gls=document.getElementById('seGls').value.trim();
   var msg=document.getElementById('seMsg').value.trim();
   if(!name||!contact){alert('Заповніть ім\'я та контакт');return;}
-  var text='🏪 <b>ЗАЯВКА ПРОДАВЦЯ</b>\n━━━━━━━━━━━━━━━━\n'
-    +'👤 <b>Ім\'я/бізнес:</b> '+name+'\n'
-    +'📞 <b>Контакт:</b> '+contact+'\n'
-    +'━━━━━━━━━━━━━━━━\n'
-    +(msg?'💬 '+msg+'\n':'')
-    +'━━━━━━━━━━━━━━━━\n'
-    +'🕐 '+new Date().toLocaleString('uk-UA',{timeZone:'Europe/Kyiv'});
+  if(!gls){alert('Вкажіть ваш Голосник ID або адресу');return;}
   var btn=document.getElementById('seSendBtn');
-  _tgBtn(btn,fetch('https://api.telegram.org/bot8898378336:AAHAPpy5HFTxp5J58TfSP4HoVJkZVJiPHuM/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:'-1003989090256',text:text,parse_mode:'HTML'})}),'✅ Заявку надіслано!');
+  _tgBtn(btn,bzOrder('seller','',{'Імʼя / бізнес':name,'Контакт':contact,'Голосник ID або адреса':gls,'Що продає':msg}),'✅ Заявку надіслано!');
 }
 document.getElementById('sellerModal').addEventListener('click',function(e){if(e.target===this)closeSellerModal();});
 

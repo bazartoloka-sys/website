@@ -255,6 +255,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 .site-banner{width:100%;overflow:hidden;line-height:0}
 .site-banner img{width:100%;height:auto;display:block}
 </style>
+<script src="/js/bazar-order.js"></script>
 </head>
 <body>
 
@@ -477,7 +478,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 
 
 <script>
-/* ── TG form helper ── */
+/* ── form helper ── */
 function _tgBtn(btn, fetchPromise, okText) {
   btn._orig = btn.textContent;
   btn.disabled = true;
@@ -512,6 +513,7 @@ function _tgBtn(btn, fetchPromise, okText) {
     <div class="jm-field"><label>Як з вами зв'язатись</label><input type="text" id="jContact" placeholder="тел / email / Telegram — що зручно"></div>
     <div class="jm-field"><label>Про себе</label><textarea id="jMsg" style="min-height:90px" placeholder=""></textarea></div>
     <button class="btn-apply" id="jSendBtn" style="width:100%;margin-top:4px;border:none;cursor:pointer" onclick="sendJobForm()">НАДІСЛАТИ →</button>
+    <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <p style="font-size:11px;color:var(--cream4);text-align:center;margin-top:10px">Відповідаємо протягом 48 годин</p>
   </div>
 </div>
@@ -538,18 +540,8 @@ function sendJobForm(){
   var msg=document.getElementById('jMsg').value.trim();
   if(!name||!contact){alert('Заповніть ім\'я та контакт');return;}
   var isPartner=(_jobType==='blogger');
-  var label=isPartner?'🎥 БЛОГЕР/ПАРТНЕР':'💼 ВАКАНСІЯ Flutter Dev';
-  var token=isPartner?'8418921685:AAFclYUzyMOT6m175aamuuQu5zxPCjL2usI':'8795038063:AAENx96nwISwor2uFYaTmr-rWS-xE1Aru1s';
-  var chat=isPartner?'-5357452804':'-1004401892962';
-  var text=label+'\n━━━━━━━━━━━━━━━━\n'
-    +'👤 <b>Ім\'я:</b> '+name+'\n'
-    +'📞 <b>Контакт:</b> '+contact+'\n'
-    +'━━━━━━━━━━━━━━━━\n'
-    +(msg?'💬 '+msg+'\n':'')
-    +'━━━━━━━━━━━━━━━━\n'
-    +'🕐 '+new Date().toLocaleString('uk-UA',{timeZone:'Europe/Kyiv'});
   var btn=document.getElementById('jSendBtn');
-  _tgBtn(btn,fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chat,text:text,parse_mode:'HTML'})}));
+  _tgBtn(btn,bzOrder(isPartner?'partner':'job',isPartner?'Блогер / Контент-партнер':'Flutter Developer',{'Імʼя':name,'Контакт':contact,'Про себе':msg}));
 }
 document.getElementById('jobModal').addEventListener('click',function(e){if(e.target===this)closeJobModal();});
 

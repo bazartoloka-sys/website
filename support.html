@@ -197,6 +197,7 @@ footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center}
 .site-banner{width:100%;overflow:hidden;line-height:0}
 .site-banner img{width:100%;height:auto;display:block}
 </style>
+<script src="/js/bazar-order.js"></script>
 </head>
 <body>
 <nav class="nav">
@@ -354,6 +355,7 @@ footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center}
     </div>
     <div class="field"><label>Опис</label><textarea placeholder="Опишіть ситуацію детально..." id="sMsg"></textarea></div>
     <button class="btn-send" id="sSendBtn" onclick="sendSupport()">НАДІСЛАТИ ЗВЕРНЕННЯ →</button>
+    <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <p class="form-note">Відповідаємо протягом 24 годин у робочі дні</p>
   </div>
 </div>
@@ -380,15 +382,7 @@ function sendSupport() {
   const msg     = document.getElementById('sMsg').value.trim();
   if (!name || !contact || !msg) { alert('Заповніть ім\'я, контакт та опис'); return; }
   const btn = document.getElementById('sSendBtn');
-  const text = '🆘 <b>ПІДТРИМКА</b>\n━━━━━━━━━━━━━━━━\n'
-    + '👤 <b>Ім\'я:</b> ' + name + '\n'
-    + '📞 <b>Контакт:</b> ' + contact + '\n'
-    + '📋 <b>Тема:</b> ' + topic + '\n'
-    + '━━━━━━━━━━━━━━━━\n'
-    + '💬 ' + msg + '\n'
-    + '━━━━━━━━━━━━━━━━\n'
-    + '🕐 ' + new Date().toLocaleString('uk-UA',{timeZone:'Europe/Kyiv'});
-  _tgBtn(btn, fetch('https://api.telegram.org/bot8633813845:AAFMN5eAMoxJ4nRb8XHU3Gwr61l-YlrEseo/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:'-1003863469324',text:text,parse_mode:'HTML'})}), '✅ Звернення надіслано!');
+  _tgBtn(btn, bzOrder('support', topic, {'Імʼя': name, 'Контакт': contact, 'Тема': topic, 'Опис': msg}), '✅ Звернення надіслано!');
 }
 </script>
 
@@ -423,7 +417,7 @@ function sendSupport() {
 
 
 <script>
-/* ── TG form helper ── */
+/* ── form helper ── */
 function _tgBtn(btn, fetchPromise, okText) {
   btn._orig = btn.textContent;
   btn.disabled = true;
