@@ -178,6 +178,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 .site-banner{width:100%;overflow:hidden;line-height:0}
 .site-banner img{width:100%;height:auto;display:block}
 </style>
+<script src="/js/bazar-order.js"></script>
 </head>
 <body>
 
@@ -371,6 +372,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
             <textarea class="form-field" rows="4" placeholder="Розкажіть хто ви, що робите і чим можете бути корисні проекту..." required style="resize:vertical"></textarea>
           </div>
         </div>
+        <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button type="submit" class="form-submit">НАДІСЛАТИ ЗАЯВКУ →</button>
         <p class="form-note">Відповідаємо протягом 24 годин · <a href="mailto:info.bazartoloka@gmail.com">info.bazartoloka@gmail.com</a></p>
       </form>
@@ -409,8 +411,7 @@ function submitForm(e){
   var role=(f[2]&&f[2].value||'').trim(),about=(f[3]&&f[3].value||'').trim();
   if(!name||!email||!about){alert('Заповніть обовʼязкові поля');return;}
   var btn=e.target.querySelector('button[type=submit]');
-  var text='💼 <b>ЗАЯВКА ІНВЕСТОР/ПАРТНЕР</b>\n━━━━━━━━━━━━━━━━\n'+'👤 <b>Імʼя:</b> '+name+'\n'+'📧 <b>Email:</b> '+email+'\n'+'🎯 <b>Роль:</b> '+role+'\n'+'━━━━━━━━━━━━━━━━\n'+'📝 '+about+'\n'+'━━━━━━━━━━━━━━━━\n'+'🕐 '+new Date().toLocaleString('uk-UA',{timeZone:'Europe/Kyiv'});
-  _tgBtn(btn, fetch('https://api.telegram.org/bot8699311467:AAFxYGz3v1zW56B9Zpokq8NHl1UW_i1iz5M/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:'-1004471347053',text:text,parse_mode:'HTML'})}), '✅ Заявку надіслано!');
+  _tgBtn(btn, bzOrder('invest', role, {'Імʼя': name, 'Email': email, 'Роль': role, 'Про себе': about}), '✅ Заявку надіслано!');
 }
 function _tgBtn(btn,fp,okText){btn._orig=btn.textContent;btn.disabled=true;btn.textContent='⏳ Надсилаємо...';fp.then(function(r){return r.json();}).then(function(d){btn.textContent=d.ok?(okText||'✅ Надіслано!'):'⚠️ Помилка. Спробуйте ще раз.';if(d.ok){btn.style.background='var(--green)';btn.style.color='#05200F';showTyModal(); showTyModal();var fs=document.getElementById('formSuccess');if(fs)fs.style.display='block';var ff=document.getElementById('investForm');if(ff)ff.style.display='none';}else{setTimeout(function(){btn.textContent=btn._orig;btn.disabled=false;},3000);}}).catch(function(){btn.textContent='⚠️ Немає звʼязку.';setTimeout(function(){btn.textContent=btn._orig;btn.disabled=false;},3000);});}
 

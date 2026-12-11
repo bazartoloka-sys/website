@@ -225,6 +225,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 .site-banner{width:100%;overflow:hidden;line-height:0}
 .site-banner img{width:100%;height:auto;display:block}
 </style>
+<script src="/js/bazar-order.js"></script>
 </head>
 <body>
 
@@ -438,6 +439,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
             </div>
             <div class="form-group"><label class="form-label">Контакт для відповіді *</label><input class="form-field" type="text" placeholder="Telegram або email" required></div>
           </div>
+          <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button type="submit" class="form-submit amber">НАДІСЛАТИ ЗАЯВКУ НА ТРЕК 1 →</button>
         </form>
       </div>
@@ -458,6 +460,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
             </div>
             <div class="form-group"><label class="form-label">Контакт для відповіді *</label><input class="form-field" type="text" placeholder="Telegram або email" required></div>
           </div>
+          <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button type="submit" class="form-submit green">НАДІСЛАТИ ЗАЯВКУ НА ТРЕК 2 →</button>
         </form>
       </div>
@@ -509,9 +512,10 @@ function submitForm(e,track){
   var vals=[];fields.forEach(function(f){if(f.value)vals.push(f.value.trim());});
   if(vals.length<2){alert('Заповніть обовʼязкові поля');return;}
   var btn=e.target.querySelector('button[type=submit]');
-  var head=track==='buyer'?'🎥 <b>ТРЕК 1 — БЛОГЕР ДЛЯ ПОКУПЦІВ</b>':'🎓 <b>ТРЕК 2 — АКРЕДИТОВАНИЙ ЕКСПЕРТ</b>';
-  var text=head+'\n━━━━━━━━━━━━━━━━\n'+vals.join('\n')+'\n━━━━━━━━━━━━━━━━\n🕐 '+new Date().toLocaleString('uk-UA',{timeZone:'Europe/Kyiv'});
-  _tgBtn(btn, fetch('https://api.telegram.org/bot8418921685:AAFclYUzyMOT6m175aamuuQu5zxPCjL2usI/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:'-5357452804',text:text,parse_mode:'HTML'})}), '✅ Заявку надіслано!');
+  var data={};
+  e.target.querySelectorAll('.form-group').forEach(function(g){var l=g.querySelector('.form-label'),f=g.querySelector('input,textarea,select');if(l&&f&&f.value)data[l.textContent.replace(/\s*\*\s*$/,'').trim()]=f.value.trim();});
+  var title=track==='buyer'?'Трек 1 — блогер для покупців':'Трек 2 — акредитований експерт';
+  _tgBtn(btn, bzOrder('partner', title, data), '✅ Заявку надіслано!');
 }
 function _tgBtn(btn,fp,okText){btn._orig=btn.textContent;btn.disabled=true;btn.textContent='⏳ Надсилаємо...';fp.then(function(r){return r.json();}).then(function(d){btn.textContent=d.ok?(okText||'✅ Надіслано!'):'⚠️ Помилка. Спробуйте ще раз.';if(d.ok){btn.style.background='var(--green)';btn.style.color='#05200F';showTyModal(); showTyModal();var fs=document.getElementById('formSuccess');if(fs)fs.style.display='block';}else{setTimeout(function(){btn.textContent=btn._orig;btn.disabled=false;},3000);}}).catch(function(){btn.textContent='⚠️ Немає звʼязку.';setTimeout(function(){btn.textContent=btn._orig;btn.disabled=false;},3000);});}
 
