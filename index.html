@@ -1019,21 +1019,6 @@ function handleInvestForm(e) {
 }
 </script>
 
-<script>
-
-// ── Seasonal Panas ──
-(function() {
-  const m = new Date().getMonth();
-  const seasons = {spring:[2,3,4],summer:[5,6,7],autumn:[8,9,10],winter:[11,0,1]};
-  const files = {spring:'splash_spring.png',summer:'summer.png',autumn:'splash_autumn.png',winter:'splash_winter.png'};
-  let season = 'summer';
-  for (const [s, months] of Object.entries(seasons)) {
-    if (months.includes(m)) { season = s; break; }
-  }
-  const img = document.getElementById('panasImg');
-  if (img) img.src = files[season];
-})();
-</script>
 
 
 <script>
@@ -1053,7 +1038,7 @@ const ROLES = {
   majster: {
     icon:'🎨', name:'Майстер', niche:'Хендмейд, майстерня, ремесло',
     price:'249₴', priceNote:'на місяць',
-    promo:'🔥 +3 міс у подарунок до 01.08',
+    promo:'🚚 «Переїзд»: ціна закріплюється за вами',
     glow:'#2ECC8E',
     features:[
       {t:'100 оголошень',dim:false},{t:'Фото та відео',dim:false},
@@ -1065,7 +1050,7 @@ const ROLES = {
   kramar: {
     icon:'🏪', name:'Крамар', niche:'ФОП, малий бізнес',
     price:'499₴', priceNote:'на місяць · 5 988 ₴/рік',
-    promo:'🔥 +3 міс у подарунок до 01.08',
+    promo:'🚚 «Переїзд»: ціна закріплюється за вами',
     glow:'#E8A030',
     features:[
       {t:'1 000 оголошень',dim:false},{t:'Власний магазин',dim:false},
@@ -1077,7 +1062,7 @@ const ROLES = {
   kupets: {
     icon:'🏢', name:'Купець', niche:'ТОВ, середній та великий бізнес',
     price:'від 2000₴', priceNote:'на місяць',
-    promo:'🔥 +3 міс у подарунок до 01.08',
+    promo:'🚚 «Переїзд»: ціна закріплюється за вами',
     glow:'#E8A030',
     features:[
       {t:'10 000 оголошень',dim:false},{t:'Брендований магазин',dim:false},
