@@ -1,0 +1,63 @@
+# Повідомляє Bing та інші пошукові системи IndexNow про нові й змінені сторінки сайту.
+# Надсилає лише адреси сторінок bazar.in.ua і ключ IndexNow, більше нічого.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Надіслати всі адреси з sitemap.xml'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Зібрати адреси і надіслати в IndexNow
+        env:
+          ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, time, urllib.request
+          host = "bazar.in.ua"
+          key = next(f[:-4] for f in os.listdir('.') if re.fullmatch(r'[0-9a-f]{32}\.txt', f))
+          if os.environ.get("ALL") == "true":
+              urls = re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml", encoding="utf-8").read())
+          else:
+              before = os.environ.get("BEFORE") or ""
+              if not before or set(before) == {"0"}:
+                  before = "HEAD~1"
+              out = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", before, "HEAD"],
+                                   capture_output=True, text=True).stdout.split()
+              urls = []
+              for f in out:
+                  if f == "sitemap.xml":
+                      urls.append(f"https://{host}/sitemap.xml")
+                  elif f.endswith(".html") and not f.startswith(("google", ".")):
+                      p = f[:-5]
+                      if p == "index":
+                          urls.append(f"https://{host}/")
+                      elif p.startswith("blog/"):
+                          urls.append(f"https://{host}/{f}")
+                      else:
+                          urls.append(f"https://{host}/{p}")
+          urls = sorted({u for u in urls if u.startswith(f"https://{host}/")})
+          if not urls:
+              print("Немає змінених сторінок"); raise SystemExit(0)
+          time.sleep(60)  # дати GitHub Pages опублікувати зміни
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print("IndexNow:", r.status, "-", len(urls), "адрес")
+          for u in urls:
+              print(" ", u)
+          PY
