@@ -7,9 +7,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Акції та пропозиції — Базар Толока</title>
-<meta name="description" content="Поточні акції та спеціальні пропозиції від Базар Толока. Бонус ×3 для перших 1000 продавців. Знижки на підписку.">
+<meta name="description" content="Акція «Переїзд» для продавців з TikTok та Instagram: поточні тарифи Базар Толока закріплюються як промо. Комісія 0%, покупець платить вам напряму.">
 <meta property="og:title" content="Акції — Базар Толока">
-<meta property="og:description" content="Бонус ×3 для перших 1000 продавців. Спеціальні пропозиції для покупців.">
+<meta property="og:description" content="«Переїзд» для продавців з інших платформ: поточні тарифи як промо, комісія 0%.">
 <meta property="og:url" content="https://bazar.in.ua/sales">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://bazar.in.ua/sales">
@@ -99,6 +99,10 @@ img{max-width:100%}
 
 /* Multiplier badge */
 .mult-badge{background:var(--amber);color:#1a0f08;font-family:'Unbounded',sans-serif;font-size:clamp(40px,8vw,64px);font-weight:900;width:120px;height:120px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;line-height:1;box-shadow:0 8px 40px rgba(232,160,48,.35)}
+.pz-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;max-width:560px;position:relative}
+.pz-form .promo-cta{grid-column:1/-1;justify-content:center;border:0;cursor:pointer}
+.pz-note{font-size:12px;color:var(--cream3);max-width:560px}
+@media(max-width:640px){.pz-form{grid-template-columns:1fr}.promo-featured{grid-template-columns:1fr}.promo-featured .mult-badge{display:none}}
 .mult-badge small{font-size:12px;letter-spacing:1px;opacity:.7}
 
 /* Grid of smaller promo cards */
@@ -245,39 +249,38 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
     <div class="phb-content">
       <div class="hero-badge">
         <span class="hero-badge-dot"></span>
-        АКТИВНІ АКЦІЇ · ЛИПЕНЬ 2026
+        АКТИВНІ АКЦІЇ
       </div>
       <h1>Акції та <b>пропозиції</b></h1>
-      <p class="phb-sub">Спеціальні умови для продавців і покупців. Реєструйтесь зараз — бонуси зараховуються автоматично.</p>
+      <p class="phb-sub">Спеціальні умови для продавців, які переходять з інших платформ, і постійні умови Базару.</p>
     </div>
   </div>
 </div>
 
-<!-- HERO -->
-<section class="hero" style="padding-top:32px">
-  <!-- Countdown to registration open -->
-  <div class="countdown-wrap" id="countdownWrap">
-    <div class="cd-box">
-      <div class="cd-num" id="cdDays">35</div>
-      <div class="cd-label">ДНІВ</div>
+<!-- HERO: акція «Переїзд» -->
+<section class="promos-section" style="padding-top:32px" id="pereyizd">
+  <div class="promo-featured">
+    <div>
+      <span class="promo-tag">Продавцям з TikTok та Instagram</span>
+      <h2 class="promo-title">«Переїзд» — <span>поточні тарифи</span> закріплюються за вами</h2>
+      <p class="promo-desc">Продаєте в TikTok чи Instagram? Переходьте на Базар: нинішні тарифи стають для вас промо-тарифами. Комісії з продажів немає, покупець платить вам напряму.</p>
+      <div class="promo-conditions">
+        <span class="cond-chip">✓ Встановлений Голосник</span>
+        <span class="cond-chip">✓ Посилання на ваш магазин у TikTok або Instagram</span>
+        <span class="cond-chip">✓ ФОП або юрособа, верифікація через Дію</span>
+      </div>
+      <form class="pz-form" id="pzForm" onsubmit="return pzSend(event)">
+        <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <input class="calc-input" id="pzName" placeholder="Імʼя або назва магазину" required>
+        <input class="calc-input" id="pzContact" placeholder="Телефон або email" required>
+        <input class="calc-input" id="pzGls" placeholder="Ваш ID або адреса в Голоснику">
+        <input class="calc-input" id="pzShop" placeholder="Посилання на магазин у TikTok або Instagram" required>
+        <button type="submit" class="promo-cta" id="pzBtn">Подати заявку на «Переїзд» →</button>
+      </form>
+      <p class="pz-note">Заявку отримає команда Базару і звʼяжеться з вами. Імпорт товарів з TikTok та Instagram займає близько 5 хвилин.</p>
     </div>
-    <div class="cd-sep">:</div>
-    <div class="cd-box">
-      <div class="cd-num" id="cdHours">00</div>
-      <div class="cd-label">ГОДИН</div>
-    </div>
-    <div class="cd-sep">:</div>
-    <div class="cd-box">
-      <div class="cd-num" id="cdMins">00</div>
-      <div class="cd-label">ХВИЛИН</div>
-    </div>
-    <div class="cd-sep">:</div>
-    <div class="cd-box">
-      <div class="cd-num" id="cdSecs">00</div>
-      <div class="cd-label">СЕКУНД</div>
-    </div>
+    <div class="mult-badge" style="font-size:44px">0%<small>КОМІСІЯ</small></div>
   </div>
-  <p style="font-size:12px;color:var(--cream3);margin-top:-24px;margin-bottom:40px">до старту реєстрації продавців · 1 серпня 2026</p>
 </section>
 
 <!-- Category filter -->
@@ -294,18 +297,6 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
   <!-- Grid of smaller promos -->
   <div class="promos-grid">
 
-    <!-- Акція 2: Перше відео безкоштовно -->
-    <!-- Акція №2: Рівне подвоєння -->
-    <div class="promo-card amber" data-cat="seller bonus">
-      <span class="promo-card-icon" style="font-family:'Unbounded',sans-serif;font-size:28px;font-weight:900;color:var(--amber)">×2</span>
-      <span class="promo-tag">Продавцям</span>
-      <h3 class="promo-card-title">«Рівне подвоєння» — бонус ×2</h3>
-      <p class="promo-card-desc">Для наступних 1000 продавців: кожна ₴1 поповнення — ₴1 бонусу в подарунок. Подвоєння суми автоматично в Кабінеті продавця.</p>
-      <div class="promo-card-until"><span>⏱</span> До 01.09.2026 · ліміт 1000 учасників</div>
-      <a href="https://play.google.com/store/apps/details?id=ua.toloka.bazar&referrer=utm_source%3Dweb" class="promo-card-link">Зайняти місце →</a>
-    </div>
-
-    <!-- Акція 3: Reєстрація 30 сек -->
     <!-- Акція №3: Голос Толоки -->
     <div class="promo-card green" data-cat="seller bonus">
       <span class="promo-card-icon">🎥</span>
@@ -313,7 +304,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
       <h3 class="promo-card-title">«Голос Толоки» — ₴500 за відгук</h3>
       <p class="promo-card-desc">Зніми відео процесу роботи з платформою для YouTube, TikTok або Instagram — отримай ₴500 на бонусний рахунок і безкоштовну рекламу. Кожен ролик унікальний, кількість необмежена.</p>
       <div class="promo-card-until"><span>⏱</span> Безстроково · необмежена кількість роликів</div>
-      <a href="https://t.me/bazartloka" class="promo-card-link">Надіслати посилання в Telegram →</a>
+      <a href="https://messenger.golosnik.com.ua/spilnoty/bazar-toloka" class="promo-card-link">Надіслати посилання в Голоснику →</a>
     </div>
 
     <!-- Акція 4: 0% комісії -->
@@ -342,11 +333,10 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
       <span class="promo-tag green">Скоро</span>
       <h3 class="promo-card-title">Академія Базар — безкоштовно</h3>
       <p class="promo-card-desc">Курси як знімати продаючі відео, встановлювати ціни і отримувати 5 зірок. Для всіх зареєстрованих продавців.</p>
-      <div class="promo-card-until"><span>⏱</span> Відкриття: вересень 2026</div>
+      <div class="promo-card-until"><span>⏱</span> Відкриття незабаром</div>
       <a href="/panas" class="promo-card-link">Більше у Панаса →</a>
     </div>
 
-    <!-- Акція 7: Реклама 3 кліки -->
     <!-- Бонус №4: Реферальна програма -->
     <div class="promo-card red" data-cat="seller bonus">
       <span class="promo-card-icon">👥</span>
@@ -360,74 +350,19 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
   </div><!-- /promos-grid -->
 </section>
 
-<!-- ── HOW BONUS WORKS ── -->
-<section class="how-sec">
-  <div class="sec-label">ЯК ЦЕ ПРАЦЮЄ</div>
-  <h2 class="sec-title">Бонусна механіка ×3</h2>
-  <p class="sec-sub">Чотири прості кроки — і ваш рекламний бюджет втричі більший</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-title">Реєстрація</div>
-      <div class="step-desc">Завантажте додаток і зареєструйтесь як продавець до 1 вересня 2026</div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-title">Поповнення</div>
-      <div class="step-desc">Поповніть бонусний рахунок. Кожна ₴1 → ₴3 на балансі</div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-title">Послуги</div>
-      <div class="step-desc">Оплачуйте підписку, рекламу, просування: 70% грошима + 30% бонусами</div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-title">Прибуток</div>
-      <div class="step-desc">Продавайте без комісії, витрачаєте менше — заробляєте більше</div>
-    </div>
-  </div>
-</section>
-
-<!-- ── BONUS CALCULATOR ── -->
-<section class="calc-sec">
-  <div class="calc-box">
-    <div class="calc-title">🧮 Калькулятор бонусу</div>
-    <div class="calc-sub">Порахуйте скільки зекономите з бонусом ×3</div>
-    <div class="calc-field">
-      <label>Сума поповнення (₴)</label>
-      <input class="calc-input" type="number" id="calcInput" placeholder="Наприклад: 500" min="0" oninput="calcBonus()">
-    </div>
-    <div class="calc-result" id="calcResult">
-      <div class="calc-result-row">
-        <span>Сума поповнення</span>
-        <span>₴<span id="rDeposit">0</span></span>
-      </div>
-      <div class="calc-result-row">
-        <span>Бонуси ×3</span>
-        <span style="color:var(--amber)">₴<span id="rBonus">0</span></span>
-      </div>
-      <div class="calc-result-row">
-        <span>Реклама/підписка (приклад ₴300)</span>
-        <span>-₴<span id="rCash">210</span> + -₴<b id="rBonusPart">90</b> бонус</span>
-      </div>
-      <div class="calc-result-row">
-        <span>Ваша економія</span>
-        <b>₴<span id="rSaving">0</span></b>
-      </div>
-    </div>
-    <p class="calc-note">Бонуси діють тільки для перших 1000 зареєстрованих продавців.<br>Нараховуються автоматично при поповненні рахунку в додатку.</p>
-  </div>
-</section>
-
 <!-- ── FAQ ── -->
 <section class="faq-sec">
   <div class="sec-label">ПИТАННЯ</div>
   <h2 class="sec-title" style="margin-bottom:32px">Часті запитання</h2>
 
   <div class="faq-item">
-    <div class="faq-q">Хто може отримати бонус ×3? <div class="faq-arrow">▾</div></div>
-    <div class="faq-a"><div class="faq-a-inner">Акція №1 «Потрійний старт» — для перших 1000 продавців, які зареєструються з 1 серпня 2026. Бонус нараховується за кожну поповнену гривню на основний рахунок. Акція №2 «Рівне подвоєння» (×2) — для наступних 1000 продавців, до 1 вересня 2026.</div></div>
+    <div class="faq-q">Хто може взяти участь у «Переїзді»? <div class="faq-arrow">▾</div></div>
+    <div class="faq-a"><div class="faq-a-inner">Продавці, які вже мають магазин у TikTok або Instagram. Умови: встановлений Голосник і посилання на ваш магазин у TikTok або Instagram. Продавати на Базарі можуть ФОП та юрособи після верифікації через Дію.</div></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Що дає «Переїзд»? <div class="faq-arrow">▾</div></div>
+    <div class="faq-a"><div class="faq-a-inner">Поточні тарифи Базару закріплюються за вами як промо-тарифи. Базар не бере комісію з продажів: покупець платить вам напряму, а ви сплачуєте тільки абонплату за обраний тариф. Тарифи дивіться на сторінці <a href="/upgrade" style="color:var(--amber)">Тарифи</a>.</div></div>
   </div>
 
   <div class="faq-item">
@@ -447,7 +382,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 
   <div class="faq-item">
     <div class="faq-q">Як отримати ₴500 за відеовідгук? <div class="faq-arrow">▾</div></div>
-    <div class="faq-a"><div class="faq-a-inner">Акція «Голос Толоки»: зніміть відео процесу роботи з платформою (YouTube, TikTok або Instagram), озвучте дозвіл на використання ролику платформою, надішліть посилання в Telegram: t.me/bazartloka. Бонус ₴500 + безкоштовна реклама вашого магазину. Кожен ролик унікальний — кількість необмежена.</div></div>
+    <div class="faq-a"><div class="faq-a-inner">Акція «Голос Толоки»: зніміть відео процесу роботи з платформою (YouTube, TikTok або Instagram), озвучте дозвіл на використання ролику платформою, надішліть посилання у спільноту Базару в Голоснику. Бонус ₴500 + безкоштовна реклама вашого магазину. Кожен ролик унікальний — кількість необмежена.</div></div>
   </div>
 
   <div class="faq-item">
@@ -459,8 +394,8 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 <!-- ── CTA BOTTOM ── -->
 <div class="cta-bottom">
   <div class="cta-bottom-glow"></div>
-  <h2>Встигни в першу тисячу</h2>
-  <p>Реєстрація відкривається 1 серпня 2026. Завантажте додаток вже сьогодні і будьте готові.</p>
+  <h2>Переїжджайте на Базар</h2>
+  <p>Завантажте додаток, імпортуйте товари з TikTok або Instagram і подайте заявку на «Переїзд».</p>
   <div class="cta-btns">
     <a href="https://play.google.com/store/apps/details?id=ua.toloka.bazar&referrer=utm_source%3Dweb" class="btn-primary">
       ↓ ЗАВАНТАЖИТИ ДОДАТОК
@@ -491,27 +426,6 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 </footer>
 
 <script>
-// ── COUNTDOWN ──────────────────────────────────────────────
-(function(){
-  const target = new Date('2026-08-01T00:00:00');
-  function update() {
-    const now = new Date(), diff = target - now;
-    if (diff <= 0) {
-      document.getElementById('countdownWrap').innerHTML = '<div style="font-family:Unbounded,sans-serif;font-size:18px;color:var(--green);font-weight:900;padding:16px">🎉 Реєстрація відкрита!</div>';
-      return;
-    }
-    const d = Math.floor(diff/864e5);
-    const h = Math.floor((diff%864e5)/36e5);
-    const m = Math.floor((diff%36e5)/6e4);
-    const s = Math.floor((diff%6e4)/1e3);
-    document.getElementById('cdDays').textContent = String(d).padStart(2,'0');
-    document.getElementById('cdHours').textContent = String(h).padStart(2,'0');
-    document.getElementById('cdMins').textContent = String(m).padStart(2,'0');
-    document.getElementById('cdSecs').textContent = String(s).padStart(2,'0');
-  }
-  update(); setInterval(update, 1000);
-})();
-
 // ── CATEGORY FILTER ────────────────────────────────────────
 document.querySelectorAll('.cat-chip').forEach(btn => {
   btn.addEventListener('click', function(){
@@ -526,23 +440,6 @@ document.querySelectorAll('.cat-chip').forEach(btn => {
   });
 });
 
-// ── BONUS CALCULATOR ───────────────────────────────────────
-function calcBonus() {
-  const val = parseFloat(document.getElementById('calcInput').value) || 0;
-  const res = document.getElementById('calcResult');
-  if (val <= 0) { res.classList.remove('visible'); return; }
-  const bonus = val * 3;
-  const saving = val * 2; // зекономлені гривні (val вкладено, отримано bonus = 3val, saved = 2val)
-  document.getElementById('rDeposit').textContent = val.toFixed(0);
-  document.getElementById('rBonus').textContent = bonus.toFixed(0);
-  // Приклад оплати ₴300: 70% = 210 грн, 30% = 90 бонусами
-  const exService = Math.min(300, bonus);
-  document.getElementById('rCash').textContent = Math.round(exService * 0.7);
-  document.getElementById('rBonusPart').textContent = Math.round(exService * 0.3);
-  document.getElementById('rSaving').textContent = saving.toFixed(0);
-  res.classList.add('visible');
-}
-
 // ── FAQ ACCORDION ──────────────────────────────────────────
 document.querySelectorAll('.faq-q').forEach(q => {
   q.addEventListener('click', function(){
@@ -551,12 +448,19 @@ document.querySelectorAll('.faq-q').forEach(q => {
   });
 });
 
-// Анімована лінія прогресу слотів
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    document.getElementById('slotsBar').style.width = '27%';
-  }, 400);
-});
+// ── ФОРМА «ПЕРЕЇЗД» ──
+function pzSend(e){
+  e.preventDefault();
+  var btn=document.getElementById('pzBtn'), v=function(id){return document.getElementById(id).value.trim();};
+  var t=btn.textContent; btn.disabled=true; btn.textContent='Надсилаємо…';
+  bzOrder('seller','Переїзд',{'Імʼя / бізнес':v('pzName'),'Контакт':v('pzContact'),'Голосник ID або адреса':v('pzGls'),'Посилання на магазин':v('pzShop')})
+    .then(function(r){return r.json();}).then(function(d){
+      if(d&&d.ok){btn.textContent='✅ Заявку надіслано!';document.getElementById('pzForm').reset();}
+      else throw 0;
+    }).catch(function(){btn.disabled=false;btn.textContent='Не вдалося. Спробуйте ще раз';setTimeout(function(){btn.textContent=t;},3000);});
+  return false;
+}
 </script>
+<script src="/js/bazar-order.js"></script>
 </body>
 </html>
