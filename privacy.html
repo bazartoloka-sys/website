@@ -6,9 +6,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Політика конфіденційності — Базар Толока</title>
-<meta name="description" content="Політика конфіденційності Базар Толока (версія 1.1): які персональні дані збирає додаток, як Magistral IT їх використовує, зберігає та захищає.">
+<meta name="description" content="Політика конфіденційності Базар Толока (версія 2.0): які персональні дані збирає додаток, як Magistral IT їх використовує, зберігає та захищає.">
 <meta property="og:title" content="Політика конфіденційності — Базар Толока">
-<meta property="og:description" content="Політика конфіденційності Базар Толока (версія 1.1): які персональні дані збирає додаток, як Magistral IT їх використовує, зберігає та захищає.">
+<meta property="og:description" content="Політика конфіденційності Базар Толока (версія 2.0): які персональні дані збирає додаток, як Magistral IT їх використовує, зберігає та захищає.">
 <meta property="og:url" content="https://bazar.in.ua/privacy">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Базар Толока">
@@ -196,63 +196,298 @@ footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center}
   </div>
 
   <div data-lang="uk" class="show">
-    <p class="doc-date">Набирає чинності: 20 липня 2026 · Версія 1.1</p>
-    <div class="hl"><p>Ми серйозно ставимося до вашої конфіденційності. Цей документ пояснює які дані збираємо, як використовуємо та захищаємо.</p></div>
-    <div class="sec"><h2>1. Загальні положення</h2><p>Ця Політика регулює обробку персональних даних користувачів додатку «Базар Толока», що розробляється <strong><a href="https://magistral-it.com/" target="_blank" rel="noopener">Magistral IT</a></strong> (далі — «Оператор»). Використовуючи Додаток, ви погоджуєтесь з умовами цієї Політики.</p></div>
-    <div class="sec"><h2>2. Які дані збираємо</h2>
-      <h3>2.1. Дані, які ви надаєте самостійно</h3>
-      <ul><li>Google аккаунт (реєстрація та автентифікація)</li><li>Ім'я та нікнейм (Bazar-ID)</li><li>Фото профілю (необов'язково)</li><li>Дані ФОП для верифікації продавців рівня Крамар/Купець</li><li>Реквізити рахунку для виплат (зашифровано AES-256)</li><li>Оголошення: фото, відео, опис, ціна, місцезнаходження</li></ul>
-      <h3>2.2. Дані, що збираються автоматично</h3>
-      <ul><li>Ідентифікатор пристрою та модель</li><li>Версія Android OS</li><li>IP-адреса та геолокація (лише місто/область)</li><li>Журнали помилок для технічної підтримки</li><li>Firebase Analytics (анонімізована статистика)</li></ul>
-      <h3>2.3. Платіжні дані</h3>
-      <p>Дані банківських карток ми не зберігаємо. Платежі обробляють <strong>plata by mono</strong> (веб-кабінет продавця) та <strong>Google Play Billing</strong> (мобільний застосунок). Ми зберігаємо лише ID транзакцій, суми та статуси.</p>
+    <p class="doc-date">Версія 2.0 · набуває чинності 12 грудня 2026</p>
+    <div class="hl"><p>Ця політика пояснює, які дані збирає маркетплейс «Базар» (застосунок «Базар» для Android, сайти bazar.in.ua, torg.bazar.in.ua і кабінет продавця cabinet.bazar.in.ua), навіщо, де вони зберігаються, кому передаються і як їх видалити. Одна політика діє для застосунку і всіх сайтів.</p></div>
+    <div class="sec"><h2>1. Хто відповідає за дані</h2>
+      <p>Розробник «Базару» і володілець персональних даних — Magistral IT. Реквізити розробника наведені на сайті <a href="https://magistral-it.com/" target="_blank" rel="noopener">magistral-it.com</a>.</p>
+      <p>Контакт з питань персональних даних: <a href="mailto:info.bazartoloka@gmail.com">info.bazartoloka@gmail.com</a>.</p>
+      <p>«Базар» — майданчик, де продавці розміщують товари за підпискою. Ми не беремо участі в розрахунках між покупцем і продавцем: оплата товару йде напряму продавцю (на його рахунок або післяплатою). Продавець, який отримує ваше замовлення, сам відповідає за використання ваших даних для його виконання.</p>
     </div>
-    <div class="sec"><h2>3. Як використовуємо дані</h2>
-      <ul><li>Надання та покращення функцій Додатку</li><li>Верифікація продавців через держреєстри</li><li>Обробка платежів та виплат продавцям</li><li>ШІ-модерація оголошень (перевірка унікальності)</li><li>Push-сповіщення (тільки з вашої згоди)</li><li>Виявлення шахрайства та захист від зловживань</li><li>Дотримання вимог законодавства України</li></ul>
+    <div class="sec"><h2>2. Які дані ми збираємо</h2>
+      <h3>Обліковий запис</h3>
+      <ul>
+        <li>Номер телефону, якщо ви входите за кодом з SMS.</li>
+        <li>Ім'я, email і фото профілю з Google-акаунта, якщо ви входите через Google.</li>
+        <li>Внутрішній ідентифікатор користувача.</li>
+      </ul>
+      <h3>Покупки і доставка</h3>
+      <ul>
+        <li>Замовлення: товари, суми, статуси, номер ТТН.</li>
+        <li>Дані одержувача: ПІБ, телефон, місто і відділення «Нової пошти».</li>
+        <li>Збережені адреси доставки, кошик, обране.</li>
+        <li>Заявки з сайту без реєстрації: ім'я і контакт, які ви вказали.</li>
+      </ul>
+      <h3>Продавцям додатково</h3>
+      <ul>
+        <li>Код ЄДРПОУ або РНОКПП, назва і статус ФОП/ТОВ, ПІБ — для перевірки за Єдиним державним реєстром.</li>
+        <li>Реквізити для оплати покупцями (IBAN, отримувач), якщо ви їх вказали.</li>
+        <li>Підключені профілі соцмереж для поширення товарів (ключі доступу зберігаються зашифрованими).</li>
+        <li>Магазини, оголошення, тарифи, баланс гаманця і бонуси, історія поповнень і списань.</li>
+      </ul>
+      <h3>Вміст, який ви створюєте</h3>
+      <ul>
+        <li>Оголошення: тексти, фото, відео.</li>
+        <li>Прямі ефіри і їх записи (відео та звук), ставки на аукціонах в ефірі.</li>
+        <li>Повідомлення в чатах з продавцями або покупцями, у чаті ефіру і в чаті підтримки.</li>
+        <li>Відгуки, оцінки, скарги.</li>
+      </ul>
+      <h3>Дані про використання</h3>
+      <ul>
+        <li>Перегляди товарів і ефірів, підписки на продавців, пошукові запити, поширення товарів. Ми використовуємо їх, щоб показувати доречні товари і рахувати статистику для продавців.</li>
+      </ul>
+      <h3>Технічні дані</h3>
+      <ul>
+        <li>Токен пристрою для push-сповіщень.</li>
+        <li>IP-адреса і дані браузера чи застосунку (user-agent) — для захисту від атак і зловживань.</li>
+      </ul>
+      <h3>Чого ми не збираємо</h3>
+      <ul>
+        <li>Геолокацію пристрою.</li>
+        <li>Дані платіжних карток: карту ви вводите на сторінці Monobank або Google Play, до нас вона не потрапляє.</li>
+        <li>Контакти, SMS, файли на пристрої (крім фото й відео, які ви самі обрали).</li>
+      </ul>
+      <p>Рекламних і аналітичних SDK у застосунку немає.</p>
     </div>
-    <div class="sec"><h2>4. Передача даних третім сторонам</h2>
-      <p>Ми не продаємо ваші персональні дані. Дані передаються лише:</p>
-      <ul><li><strong>plata by mono</strong> — платежі через веб-кабінет продавця</li><li><strong>Google Play Billing</strong> — покупки та підписки в мобільному застосунку</li><li><strong>Нова Пошта</strong> — оформлення та трекінг доставки</li><li><strong>Google Firebase</strong> — автентифікація та аналітика</li><li><strong>Anthropic Claude API</strong> — ШІ-модерація (анонімізований вміст)</li><li><strong>Cloudflare R2</strong> — зберігання медіафайлів</li><li><strong>Державні органи</strong> — тільки на підставі законного запиту</li></ul>
+    <div class="sec"><h2>3. Навіщо ми використовуємо дані</h2>
+      <ul>
+        <li>Вхід і робота облікового запису.</li>
+        <li>Оформлення і доставка замовлень, зв'язок покупця з продавцем.</li>
+        <li>Перевірка продавців і їхнього статусу в ЄДР.</li>
+        <li>Оплата підписок і поповнення гаманця.</li>
+        <li>Модерація: перевірка оголошень, розгляд скарг, блокування порушників.</li>
+        <li>Підтримка користувачів.</li>
+        <li>Безпека: захист від шахрайства, спаму й атак.</li>
+        <li>Показ доречних товарів і статистика для продавців.</li>
+      </ul>
+      <p>Ми не продаємо персональні дані і не використовуємо їх для сторонньої реклами.</p>
+      <p>Підстави обробки: виконання договору з вами (умови користування), ваша згода, законний інтерес (безпека, запобігання шахрайству) і вимоги закону (облік платежів). Обробка відбувається відповідно до Закону України «Про захист персональних даних».</p>
     </div>
-    <div class="sec"><h2>5. Захист даних</h2>
-      <ul><li>Всі дані передаються виключно через HTTPS/TLS</li><li>Токени і паролі зберігаються у зашифрованому вигляді</li><li>Фінансові реквізити захищені AES-256</li><li>Доступ до бази даних обмежений і логується</li><li>Регулярне резервне копіювання</li></ul>
+    <div class="sec"><h2>4. Штучний інтелект</h2>
+      <p>Частину роботи виконує ШІ Claude від Anthropic, від нашого імені. Інших ШІ-сервісів ми не використовуємо. Claude застосовується для:</p>
+      <ul>
+        <li>перевірка оголошень на відповідність правилам, допомога з описом, тегами і категорією (передаються текст і фото оголошення);</li>
+        <li>розбір пошукових запитів;</li>
+        <li>відповіді в чаті підтримки (передаються ваші повідомлення в підтримку).</li>
+      </ul>
+      <p>Відповіді ШІ позначені. На будь-яку відповідь ШІ можна поскаржитися кнопкою «Поскаржитися». Складні питання підтримки передаються людині.</p>
     </div>
-    <div class="sec"><h2>6. Ваші права</h2>
-      <p>Відповідно до законодавства України ви маєте право:</p>
-      <ul><li>Отримати доступ до своїх персональних даних</li><li>Виправити неточні або застарілі дані</li><li>Видалити акаунт та всі пов'язані дані</li><li>Відкликати згоду на обробку</li><li>Отримати копію даних у машиночитаному форматі</li></ul>
-      <p>Запити надсилайте на: <a href="mailto:info.bazartoloka@gmail.com">info.bazartoloka@gmail.com</a></p>
+    <div class="sec"><h2>5. Кому ми передаємо дані</h2>
+      <h3>Постачальники послуг, які обробляють дані від нашого імені:</h3>
+      <ul>
+        <li>Google Firebase — вхід, чати, push-сповіщення (дані чатів зберігаються в ЄС, регіон europe-west1).</li>
+        <li>Railway — сервер і база даних (США).</li>
+        <li>Cloudflare — зберігання фото й відео, прямі ефіри, захист сайту.</li>
+        <li>Anthropic — обробка ШІ (див. розділ 4).</li>
+      </ul>
+      <h3>За вашою дією:</h3>
+      <ul>
+        <li>Продавець бачить ваші ім'я, телефон і відділення, коли ви оформлюєте у нього замовлення.</li>
+        <li>«Нова пошта» отримує дані одержувача, коли продавець створює відправлення.</li>
+        <li>Monobank обробляє платіж, коли ви оплачуєте підписку, поповнюєте гаманець або оплачуєте товар продавцю, який приймає оплату через Monobank.</li>
+        <li>Google Play обробляє покупку в застосунку.</li>
+        <li>Нові оголошення продавців можуть публікуватися в Telegram-каналі «Базару».</li>
+      </ul>
+      <h3>Іншим:</h3>
+      <ul>
+        <li>Наша команда отримує скарги і звернення в підтримку через Telegram для швидкого розгляду.</li>
+        <li>Державним органам — лише на законну вимогу.</li>
+      </ul>
+      <p>Частина постачальників розташована за межами України (ЄС, США). Ми обираємо постачальників, які забезпечують належний захист даних.</p>
     </div>
-    <div class="sec"><h2>7. Зберігання та видалення</h2>
-      <ul><li>Профіль і оголошення видаляються протягом 30 днів після запиту</li><li>Фінансові записи зберігаються 5 років (вимога законодавства)</li><li>Анонімізована статистика може зберігатись безстроково</li></ul>
+    <div class="sec"><h2>6. Скільки ми зберігаємо дані</h2>
+      <ul>
+        <li>Обліковий запис і вміст — поки ви користуєтеся «Базаром», до видалення акаунта.</li>
+        <li>Фінансові записи (платежі, гаманець, підписки) — 5 років після видалення акаунта, у знеособленому вигляді, для бухгалтерського обліку.</li>
+        <li>Записи ефірів — поки продавець або адміністрація «Базару» їх не видалить.</li>
+        <li>Журнал безпеки (IP-адреси і user-agent) — 90 днів, після чого записи видаляються автоматично.</li>
+        <li>Якщо обліковий запис заблоковано за порушення, після його видалення ми зберігаємо незворотні хеші телефону, email і коду ФОП. Самі дані з них відновити не можна; вони потрібні лише для того, щоб блокування не обходили повторною реєстрацією.</li>
+      </ul>
     </div>
-    <div class="sec"><h2>8. Контакти</h2>
-      <p>Розробник: <strong><a href="https://magistral-it.com/" target="_blank" rel="noopener">Magistral IT</a></strong><br>Сайт: <a href="https://magistral-it.com/" target="_blank" rel="noopener">magistral-it.com</a><br>Email: <a href="mailto:info.bazartoloka@gmail.com">info.bazartoloka@gmail.com</a></p>
+    <div class="sec"><h2>7. Видалення облікового запису</h2>
+      <ul>
+        <li>У застосунку: Профіль → «Видалити акаунт».</li>
+        <li>Без застосунку: форма на сторінці <a href="/delete-account">bazar.in.ua/delete-account</a>.</li>
+      </ul>
+      <p>Під час видалення ми:</p>
+      <ul>
+        <li>видаляємо телефон, email, ім'я, фото профілю, адреси, кошик, обране, підписки, оголошення, магазини і реквізити, а також ваш акаунт входу;</li>
+        <li>прибираємо ваші дані одержувача із замовлень і тексти ваших відгуків;</li>
+        <li>знеособлюємо ваші повідомлення в чатах (інший учасник бачить «[повідомлення видалено]») і видаляємо чат підтримки;</li>
+        <li>зберігаємо знеособлені фінансові записи (розділ 6).</li>
+      </ul>
+      <p>Якщо у вас є незавершені замовлення за останні 60 днів, спершу їх треба завершити або скасувати.</p>
+    </div>
+    <div class="sec"><h2>8. Ваші права</h2>
+      <p>Ви можете:</p>
+      <ul>
+        <li>дізнатися, які ваші дані ми обробляємо, і отримати їх копію;</li>
+        <li>виправити неточні дані (більшість — у профілі);</li>
+        <li>відкликати згоду і видалити обліковий запис;</li>
+        <li>заперечити проти обробки;</li>
+        <li>поскаржитися до Уповноваженого Верховної Ради України з прав людини.</li>
+      </ul>
+      <p>Запити надсилайте на <a href="mailto:info.bazartoloka@gmail.com">info.bazartoloka@gmail.com</a>. Ми відповідаємо протягом 30 днів.</p>
+    </div>
+    <div class="sec"><h2>9. Скарги на вміст і блокування</h2>
+      <p>На оголошення, повідомлення, відгук, відповідь ШІ або користувача можна поскаржитися просто там, де ви їх бачите. Співрозмовника можна заблокувати в меню чату: після цього листування між вами неможливе. Скарги розглядає команда «Базару».</p>
+    </div>
+    <div class="sec"><h2>10. Безпека</h2>
+      <p>Дані передаються лише зашифрованими каналами (HTTPS). Доступ до бази мають лише уповноважені члени команди. Ключі доступу до соцмереж продавців зберігаються зашифрованими.</p>
+    </div>
+    <div class="sec"><h2>11. Діти</h2>
+      <p>«Базар» призначений лише для осіб від 18 років. Ми свідомо не збираємо дані неповнолітніх; якщо дізнаємося, що акаунт належить особі до 18 років, видалимо його. Продавцем може бути лише повнолітня особа, зареєстрована як ФОП або юрособа.</p>
+    </div>
+    <div class="sec"><h2>12. Зміни політики</h2>
+      <p>Про суттєві зміни ми повідомимо в застосунку або на сайті. Актуальна версія завжди за адресою <a href="/privacy">bazar.in.ua/privacy</a>.</p>
     </div>
   </div>
 
   <div data-lang="en">
     <div class="doc-label">Legal document</div>
     <h1>Privacy Policy</h1>
-    <p class="doc-date">Effective: June 1, 2026 · Version 1.0</p>
-    <div class="hl"><p>We take your privacy seriously. This document explains what data we collect, how we use it, and how we protect it.</p></div>
-    <div class="sec"><h2>1. General</h2><p>This Policy governs the processing of personal data of users of the "Bazar Toloka" mobile application, developed by <strong><a href="https://magistral-it.com/" target="_blank" rel="noopener">Magistral IT</a></strong> (hereinafter "Operator"). By using the App, you agree to this Policy.</p></div>
-    <div class="sec"><h2>2. Data We Collect</h2>
-      <h3>2.1. Data you provide</h3>
-      <ul><li>Google account (registration and authentication)</li><li>Name and nickname (Bazar-ID)</li><li>Profile photo (optional)</li><li>Business registration data for seller verification</li><li>Bank account details for payouts (AES-256 encrypted)</li><li>Listings: photos, videos, descriptions, prices, location</li></ul>
-      <h3>2.2. Automatically collected</h3>
-      <ul><li>Device identifier and model</li><li>Android OS version</li><li>IP address and geolocation (city/region only)</li><li>Error logs for technical support</li><li>Firebase Analytics (anonymized statistics)</li></ul>
+    <p class="doc-date">Version 2.0 · effective December 12, 2026</p>
+    <div class="hl"><p>This policy explains what data the "Bazar" marketplace collects (the "Bazar" Android app, the websites bazar.in.ua and torg.bazar.in.ua, and the seller cabinet cabinet.bazar.in.ua), why, where it is stored, who it is shared with and how to delete it. One policy covers the app and all websites.</p></div>
+    <div class="sec"><h2>1. Who is responsible for your data</h2>
+      <p>The developer of "Bazar" and the owner of the personal data is Magistral IT. The developer's details are listed on <a href="https://magistral-it.com/" target="_blank" rel="noopener">magistral-it.com</a>.</p>
+      <p>Contact for personal data questions: <a href="mailto:info.bazartoloka@gmail.com">info.bazartoloka@gmail.com</a>.</p>
+      <p>"Bazar" is a platform where sellers list goods on a subscription basis. We do not take part in payments between buyer and seller: payment for goods goes directly to the seller (to their account or cash on delivery). The seller who receives your order is responsible for using your data to fulfil it.</p>
     </div>
-    <div class="sec"><h2>3. How We Use Data</h2>
-      <ul><li>Providing and improving App features</li><li>Seller verification via state registries</li><li>Payment processing and seller payouts</li><li>AI moderation of listings (uniqueness check)</li><li>Push notifications (with your consent only)</li><li>Fraud detection and abuse prevention</li></ul>
+    <div class="sec"><h2>2. Data we collect</h2>
+      <h3>Account</h3>
+      <ul>
+        <li>Phone number, if you sign in with an SMS code.</li>
+        <li>Name, email and profile photo from your Google account, if you sign in with Google.</li>
+        <li>Internal user ID.</li>
+      </ul>
+      <h3>Purchases and delivery</h3>
+      <ul>
+        <li>Orders: items, amounts, statuses, waybill number.</li>
+        <li>Recipient details: full name, phone, city and Nova Poshta branch.</li>
+        <li>Saved delivery addresses, cart, favourites.</li>
+        <li>Requests from the website without registration: the name and contact you entered.</li>
+      </ul>
+      <h3>Additionally for sellers</h3>
+      <ul>
+        <li>EDRPOU or individual tax number, name and status of the sole proprietor or company, full name — to check against the Unified State Register.</li>
+        <li>Payment details for buyers (IBAN, recipient), if you entered them.</li>
+        <li>Connected social media profiles for sharing goods (access keys are stored encrypted).</li>
+        <li>Shops, listings, plans, wallet balance and bonuses, top-up and charge history.</li>
+      </ul>
+      <h3>Content you create</h3>
+      <ul>
+        <li>Listings: texts, photos, videos.</li>
+        <li>Live streams and their recordings (video and sound), bids in live auctions.</li>
+        <li>Messages in chats with sellers or buyers, in stream chat and in support chat.</li>
+        <li>Reviews, ratings, reports.</li>
+      </ul>
+      <h3>Usage data</h3>
+      <ul>
+        <li>Views of goods and streams, seller subscriptions, search queries, shares. We use them to show relevant goods and to calculate statistics for sellers.</li>
+      </ul>
+      <h3>Technical data</h3>
+      <ul>
+        <li>Device token for push notifications.</li>
+        <li>IP address and browser or app data (user-agent) — to protect against attacks and abuse.</li>
+      </ul>
+      <h3>What we do not collect</h3>
+      <ul>
+        <li>Device location.</li>
+        <li>Payment card data: you enter your card on the Monobank or Google Play page, it never reaches us.</li>
+        <li>Contacts, SMS, files on your device (except photos and videos you choose yourself).</li>
+      </ul>
+      <p>The app contains no advertising or analytics SDKs.</p>
     </div>
-    <div class="sec"><h2>4. Third-Party Sharing</h2>
-      <p>We do not sell your data. Sharing occurs only with: plata by mono (seller web cabinet payments), Google Play Billing (in-app purchases), Nova Poshta, Google Firebase, Anthropic Claude API (anonymized), Cloudflare R2, and government authorities on lawful request.</p>
+    <div class="sec"><h2>3. Why we use data</h2>
+      <ul>
+        <li>Signing in and running your account.</li>
+        <li>Placing and delivering orders, connecting buyer and seller.</li>
+        <li>Checking sellers and their status in the state register.</li>
+        <li>Paying for subscriptions and topping up the wallet.</li>
+        <li>Moderation: checking listings, handling reports, blocking violators.</li>
+        <li>User support.</li>
+        <li>Security: protection against fraud, spam and attacks.</li>
+        <li>Showing relevant goods and statistics for sellers.</li>
+      </ul>
+      <p>We do not sell personal data and do not use it for third-party advertising.</p>
+      <p>Legal grounds: performance of our contract with you (terms of use), your consent, legitimate interest (security, fraud prevention) and legal requirements (payment accounting). Processing follows the Law of Ukraine "On Personal Data Protection".</p>
     </div>
-    <div class="sec"><h2>5. Your Rights</h2>
-      <p>Under Ukrainian law you have the right to access, correct, delete your data, withdraw consent, and receive a data export. Contact: <a href="mailto:info.bazartoloka@gmail.com">info.bazartoloka@gmail.com</a></p>
+    <div class="sec"><h2>4. Artificial intelligence</h2>
+      <p>Part of the work is done by the AI Claude from Anthropic, on our behalf. We do not use other AI services. Claude is used for:</p>
+      <ul>
+        <li>checking listings against the rules, help with descriptions, tags and categories (the listing text and photos are sent);</li>
+        <li>understanding search queries;</li>
+        <li>answers in support chat (your support messages are sent).</li>
+      </ul>
+      <p>AI answers are labelled. You can report any AI answer with the "Report" button. Complex support questions are passed to a person.</p>
     </div>
-    <div class="sec"><h2>6. Contact</h2>
-      <p>Developer: <strong><a href="https://magistral-it.com/" target="_blank" rel="noopener">Magistral IT</a></strong><br>Website: <a href="https://magistral-it.com/" target="_blank" rel="noopener">magistral-it.com</a><br>Email: <a href="mailto:info.bazartoloka@gmail.com">info.bazartoloka@gmail.com</a></p>
+    <div class="sec"><h2>5. Who we share data with</h2>
+      <h3>Service providers that process data on our behalf:</h3>
+      <ul>
+        <li>Google Firebase — sign-in, chats, push notifications (chat data is stored in the EU, region europe-west1).</li>
+        <li>Railway — server and database (USA).</li>
+        <li>Cloudflare — photo and video storage, live streams, website protection.</li>
+        <li>Anthropic — AI processing (see section 4).</li>
+      </ul>
+      <h3>When you take an action:</h3>
+      <ul>
+        <li>The seller sees your name, phone and branch when you place an order with them.</li>
+        <li>Nova Poshta receives recipient details when the seller creates a shipment.</li>
+        <li>Monobank processes the payment when you pay for a subscription, top up the wallet or pay a seller who accepts payment through Monobank.</li>
+        <li>Google Play processes in-app purchases.</li>
+        <li>New seller listings may be published in the "Bazar" Telegram channel.</li>
+      </ul>
+      <h3>Others:</h3>
+      <ul>
+        <li>Our team receives reports and support requests via Telegram for quick handling.</li>
+        <li>Government authorities — only on lawful request.</li>
+      </ul>
+      <p>Some providers are located outside Ukraine (EU, USA). We choose providers that ensure adequate data protection.</p>
+    </div>
+    <div class="sec"><h2>6. How long we keep data</h2>
+      <ul>
+        <li>Account and content — while you use "Bazar", until the account is deleted.</li>
+        <li>Financial records (payments, wallet, subscriptions) — 5 years after account deletion, in anonymised form, for accounting.</li>
+        <li>Stream recordings — until the seller or the "Bazar" administration deletes them.</li>
+        <li>Security log (IP addresses and user-agent) — 90 days, after which records are deleted automatically.</li>
+        <li>If an account was blocked for violations, after deletion we keep irreversible hashes of the phone, email and business code. The data itself cannot be recovered from them; they only prevent blocks from being bypassed by re-registering.</li>
+      </ul>
+    </div>
+    <div class="sec"><h2>7. Deleting your account</h2>
+      <ul>
+        <li>In the app: Profile → "Delete account".</li>
+        <li>Without the app: the form at <a href="/delete-account">bazar.in.ua/delete-account</a>.</li>
+      </ul>
+      <p>When you delete your account, we:</p>
+      <ul>
+        <li>delete your phone, email, name, profile photo, addresses, cart, favourites, subscriptions, listings, shops and payment details, and your sign-in account;</li>
+        <li>remove your recipient details from orders and the texts of your reviews;</li>
+        <li>anonymise your chat messages (the other participant sees "[message deleted]") and delete your support chat;</li>
+        <li>keep anonymised financial records (section 6).</li>
+      </ul>
+      <p>If you have unfinished orders from the last 60 days, you need to complete or cancel them first.</p>
+    </div>
+    <div class="sec"><h2>8. Your rights</h2>
+      <p>You can:</p>
+      <ul>
+        <li>find out what data of yours we process and get a copy;</li>
+        <li>correct inaccurate data (most of it in your profile);</li>
+        <li>withdraw consent and delete your account;</li>
+        <li>object to processing;</li>
+        <li>complain to the Ukrainian Parliament Commissioner for Human Rights.</li>
+      </ul>
+      <p>Send requests to <a href="mailto:info.bazartoloka@gmail.com">info.bazartoloka@gmail.com</a>. We reply within 30 days.</p>
+    </div>
+    <div class="sec"><h2>9. Reporting content and blocking</h2>
+      <p>You can report a listing, message, review, AI answer or user right where you see them. You can block a chat partner in the chat menu: after that, messaging between you is impossible. Reports are reviewed by the "Bazar" team.</p>
+    </div>
+    <div class="sec"><h2>10. Security</h2>
+      <p>Data is transmitted only over encrypted channels (HTTPS). Only authorised team members have access to the database. Sellers' social media access keys are stored encrypted.</p>
+    </div>
+    <div class="sec"><h2>11. Children</h2>
+      <p>"Bazar" is intended only for people aged 18 and over. We do not knowingly collect data of minors; if we learn that an account belongs to a person under 18, we will delete it. Only an adult registered as a sole proprietor or legal entity can be a seller.</p>
+    </div>
+    <div class="sec"><h2>12. Changes to this policy</h2>
+      <p>We will announce significant changes in the app or on the website. The current version is always at <a href="/privacy">bazar.in.ua/privacy</a>.</p>
     </div>
   </div>
 </div>
