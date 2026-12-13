@@ -77,3 +77,54 @@
 .hero-banners .hbanner-photo:active{transform:translateY(5px);box-shadow:inset 0 0 0 1px rgba(255,220,160,.14),0 2px 0 #2b1709,0 6px 12px rgba(0,0,0,.35)}
 :root[data-theme="light"] .clay3d .phb-frame,:root[data-theme="light"] .clay3d .c3-frame,:root[data-theme="light"] .hero-banners .hbanner-photo{
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 8px 0 #b98d55,0 20px 34px rgba(90,50,10,.3)}
+
+/* ===== Шари: фон + Панас + предмет (нова глиняна графіка) ===== */
+.c3-layered .c3-hero,.c3-layered .c3-prop{position:absolute;z-index:1;width:auto;max-width:none;pointer-events:none;user-select:none;
+  filter:drop-shadow(0 16px 18px rgba(0,0,0,.45));transition:transform .25s ease-out}
+.c3-layered .c3-hero{right:5%;bottom:-36%;height:130%;
+  transform:translate3d(calc(var(--mx)*-22px),calc(var(--my)*-12px),0)}
+.c3-layered .c3-prop{right:27%;bottom:5%;height:36%;rotate:-7deg;
+  transform:translate3d(calc(var(--mx)*-40px),calc(var(--my)*-24px),0)}
+.c3-layered .c3-chips{z-index:2}
+.page-hero-banner.c3-layered .phb-content{z-index:3}
+.page-hero-banner.c3-layered .phb-img{object-position:72% 50%}
+.page-hero-banner.c3-layered .c3-chip.p1{right:31%;top:11%}
+.page-hero-banner.c3-layered .c3-chip.p2{right:2%;top:auto;bottom:9%}
+.page-hero-banner.c3-layered .c3-chip.p3{display:none}
+
+/* Головна */
+.site-banner.c3-layered .c3-frame{aspect-ratio:12/5}
+.site-banner.c3-layered .c3-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.site-banner .c3-homefade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(14,8,4,.82) 0%,rgba(14,8,4,.5) 34%,rgba(14,8,4,0) 60%)}
+.site-banner.c3-layered .c3-hero{right:7%;bottom:-30%;height:118%;z-index:2}
+.site-banner.c3-layered .c3-prop{right:30%;bottom:4%;height:30%;z-index:2}
+.site-banner.c3-layered .c3-prop2{right:auto;left:43%;bottom:6%;height:24%;rotate:5deg}
+.site-banner.c3-layered .c3-chips{z-index:3}
+.site-banner.c3-layered .c3-chip.p1{left:auto;right:34%;top:12%}
+.site-banner.c3-layered .c3-chip.p2{right:3%;bottom:8%}
+.site-banner.c3-layered .c3-chip.p3{right:auto;left:43%;top:auto;bottom:34%}
+.c3-slogan{position:absolute;z-index:3;left:5%;top:50%;translate:0 -50%;line-height:1.05;
+  transform:translate3d(calc(var(--mx)*-6px),calc(var(--my)*-4px),0);transition:transform .25s ease-out}
+.c3-brand{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(26px,4.6vw,58px);letter-spacing:-1px;color:#FFE7B0;
+  text-shadow:0 1px 0 #d9962e,0 2px 0 #c7841f,0 3px 0 #b07018,0 4px 0 #955c12,0 5px 0 #7a4a0e,0 12px 18px rgba(0,0,0,.55)}
+.c3-motto{margin-top:12px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(14px,1.9vw,24px);color:#F5E6C8;
+  text-shadow:0 1px 0 #6b3d14,0 2px 0 #55300f,0 3px 0 #40230a,0 8px 14px rgba(0,0,0,.5)}
+.c3-motto b{color:#FFC960}
+
+@media(max-width:640px){
+  .c3-layered .c3-hero{right:2%;top:3%;bottom:auto;height:52%}
+  .c3-layered .c3-prop{display:none}
+  .page-hero-banner.c3-layered .c3-chip.p1{right:auto;left:5%;top:7%}
+  .page-hero-banner.c3-layered .c3-chip.p2{right:auto;left:5%;top:21%;bottom:auto}
+  .site-banner.c3-layered .c3-frame{aspect-ratio:4/5}
+  .site-banner.c3-layered .c3-art{object-position:50% 50%}
+  .site-banner .c3-homefade{background:linear-gradient(180deg,rgba(14,8,4,.78) 0%,rgba(14,8,4,.35) 30%,rgba(14,8,4,0) 55%)}
+  .site-banner.c3-layered .c3-hero{right:-4%;top:auto;bottom:-6%;height:68%}
+  .c3-slogan{left:6%;top:6%;translate:none}
+  .site-banner.c3-layered .c3-chip.p1{right:auto;left:6%;top:auto;bottom:22%}
+  .site-banner.c3-layered .c3-chip.p2{right:auto;left:6%;bottom:10%}
+}
+@media(prefers-reduced-motion:reduce){
+  .c3-layered .c3-hero,.c3-layered .c3-prop,.c3-slogan{transition:none;transform:none}
+}
