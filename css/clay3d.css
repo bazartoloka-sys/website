@@ -135,3 +135,34 @@
 @media(prefers-reduced-motion:reduce){
   .c3-layered .c3-stand,.c3-layered .c3-prop,.c3-slogan{transition:none;transform:none}
 }
+
+/* ===== Усі банери сайту: фон і персонаж окремими шарами (13.12.2026) ===== */
+/* Персонаж лежить точно над своїм місцем на фоні; при русі миші зсувається лише вбік, тож ноги й стіл лишаються на місці. */
+.c3-figs .phb-img{transform:translate3d(calc(var(--mx)*-8px),0,0) scale(1.06)}
+.c3-figs .phb-img.c3-fig{transform:translate3d(calc(var(--mx)*-24px),0,0) scale(1.06)}
+/* Фото-картки (головна, ефіри) */
+.c3-hb{position:relative;overflow:hidden;background-image:none!important}
+.c3-hb>.hb-bg,.c3-hb>.hb-fig{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;
+  transform:translate3d(calc(var(--mx)*-8px),0,0) scale(1.06);transition:transform .35s ease-out;will-change:transform}
+.c3-hb>.hb-fig{transform:translate3d(calc(var(--mx)*-22px),0,0) scale(1.06)}
+.c3-hb .hbanner-photo-fade{z-index:1}
+.c3-hb .hbanner-photo-body{z-index:2}
+.c3-hb .hbanner-title{text-shadow:0 1px 0 rgba(0,0,0,.25),0 2px 0 rgba(0,0,0,.2),0 3px 0 rgba(0,0,0,.15),0 8px 14px rgba(0,0,0,.45)}
+.formats-grid .c3-hb{box-shadow:inset 0 0 0 1px rgba(255,220,160,.14),inset 0 2px 0 rgba(255,232,190,.18),0 7px 0 #2b1709,0 18px 30px rgba(0,0,0,.4);
+  transition:transform .14s,box-shadow .14s}
+.formats-grid .c3-hb:hover{transform:translateY(-3px)}
+.formats-grid .c3-hb:active{transform:translateY(5px);box-shadow:inset 0 0 0 1px rgba(255,220,160,.14),0 2px 0 #2b1709,0 6px 12px rgba(0,0,0,.35)}
+/* Банер-картинка на сторінці «Про нас» */
+.page-banner.clay3d img{border-radius:28px;
+  box-shadow:inset 0 0 0 1px rgba(255,220,160,.16),0 9px 0 #2b1709,0 9px 0 1px rgba(0,0,0,.35),0 26px 46px rgba(0,0,0,.45)}
+/* Верхній банер на всіх сторінках (як на головній) */
+.site-banner.clay3d.c3-top{margin-top:14px;margin-bottom:18px}
+@media(max-width:640px){
+  .page-hero-banner.c3-figs .c3-chip.p2{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .c3-hb>.hb-bg,.c3-hb>.hb-fig,.c3-figs .phb-img{transition:none;transform:none}
+}
+.page-hero-banner.c3-figs .c3-chip.p1,.page-hero-banner.clay3d:not(.c3-layered) .c3-chip.p1{right:auto;left:46%;top:10%}
+.page-hero-banner.c3-figs .c3-chip.p2{right:auto;left:47%;top:auto;bottom:12%}
+@media(max-width:640px){.page-hero-banner.c3-figs .c3-chip.p1{left:5%;top:7%}}

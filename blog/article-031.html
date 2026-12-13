@@ -250,6 +250,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 }
 </script>
 
+<link rel="stylesheet" href="/css/clay3d.css">
 </head>
 <body>
 
@@ -264,11 +265,19 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
   <a href="https://play.google.com/store/apps/details?id=ua.toloka.bazar" class="ncta">GOOGLE PLAY →</a>
 </nav>
 
-<div class="site-banner">
+<div class="site-banner clay3d c3-layered c3-top">
+  <div class="c3-frame">
   <picture>
-    <source media="(max-width:640px)" srcset="../img/banners/site-banner-mobile.webp">
-    <img src="../img/banners/site-banner.webp" alt="Базар Толока — разом ми зможемо більше" loading="lazy">
+    <source media="(max-width:640px)" srcset="../img/clay3d/hall-4x5.webp">
+    <img class="c3-art" src="../img/clay3d/hall-21x9.webp" alt="Глиняний зал Базар Толока з ятками" loading="eager">
   </picture>
+  <div class="c3-homefade"></div>
+  <div class="c3-stand"><img class="c3-hero" src="../img/clay3d/panas-wave.webp" alt="Панас вітається" loading="eager"></div>
+  <img class="c3-prop" src="../img/clay3d/prop-basket.webp" alt="" aria-hidden="true">
+  <img class="c3-prop c3-prop2" src="../img/clay3d/prop-coins.webp" alt="" aria-hidden="true">
+  <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">0% комісії</span><span class="c3-chip p2">150 ₴ ✓ ФОП</span><span class="c3-chip r p3">● LIVE</span></div>
+  <div class="c3-slogan"><div class="c3-brand">Базар Толока</div><div class="c3-motto">Разом ми зможемо <b>більше!</b></div></div>
+  </div>
 </div>
 
 
@@ -428,5 +437,6 @@ function shareArticle(platform) {
 }
 </script>
 
+<script src="/js/clay3d.js" defer></script>
 </body>
 </html>

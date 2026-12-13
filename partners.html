@@ -229,6 +229,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 .page-hero-banner .phb-img{object-position:80% 50%}
 </style>
 <script src="/js/bazar-order.js"></script>
+<link rel="stylesheet" href="/css/clay3d.css">
 </head>
 <body>
 
@@ -255,9 +256,10 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 </div>
 
 <!-- HERO -->
-<div class="page-hero-banner">
+<div class="page-hero-banner clay3d c3-figs">
   <div class="phb-frame">
-    <img class="phb-img" src="img/banners/banner-partners.webp" alt="Панас — партнерська програма Базар Толока для блогерів та експертів" loading="eager">
+    <img class="phb-img" src="img/clay3d/bg/partners.webp" alt="" aria-hidden="true" loading="eager">
+    <img class="phb-img c3-fig" src="img/clay3d/fig/partners.webp" alt="Панас — партнерська програма Базар Толока для блогерів та експертів" loading="eager">
     <div class="phb-fade"></div>
     <div class="phb-content">
       <div class="hero-chip">🤝 Партнерська програма</div>
@@ -547,5 +549,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTyModal
   </div>
 </div>
 
+<script src="/js/clay3d.js" defer></script>
 </body>
 </html>

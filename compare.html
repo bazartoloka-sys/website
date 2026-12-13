@@ -271,6 +271,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%;margin-top:0}
 /* герой банера справа: не обрізати на телефоні */
 .page-hero-banner .phb-img{object-position:80% 50%}
 </style>
+<link rel="stylesheet" href="/css/clay3d.css">
 </head>
 <body>
 
@@ -286,10 +287,12 @@ footer{border-top:1px solid var(--border);padding:32px 5%;margin-top:0}
   <div class="nav-right"><button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути тему">🌙</button><a href="https://play.google.com/store/apps/details?id=ua.toloka.bazar&referrer=utm_source%3Dweb" class="ncta">GOOGLE PLAY →</a></div>
   </nav>
 
-<div class="page-hero-banner">
+<div class="page-hero-banner clay3d c3-figs">
   <div class="phb-frame">
-    <img class="phb-img" src="img/banners/banner-compare.webp" alt="Продавець несе важкий мішок витрат на OLX і Prom — Базар Толока без комісії" loading="eager">
+    <img class="phb-img" src="img/clay3d/bg/compare.webp" alt="" aria-hidden="true" loading="eager">
+    <img class="phb-img c3-fig" src="img/clay3d/fig/compare.webp" alt="Продавець несе важкий мішок витрат на OLX і Prom — Базар Толока без комісії" loading="eager">
     <div class="phb-fade"></div>
+    <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">0% комісії</span></div>
     <div class="phb-content">
       <div class="hero-chip">💸 Ти платиш OLX, Prom і TikTok</div>
       <h1>Скільки ти віддаєш <span class="red">платформам?</span></h1>
@@ -593,5 +596,6 @@ footer{border-top:1px solid var(--border);padding:32px 5%;margin-top:0}
 })();
 </script>
 
+<script src="/js/clay3d.js" defer></script>
 </body>
 </html>

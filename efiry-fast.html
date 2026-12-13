@@ -155,6 +155,7 @@ footer{border-top:1px solid var(--hairline);padding:40px 5% 32px}
 /* герой банера справа: не обрізати на телефоні */
 .page-hero-banner .phb-img{object-position:80% 50%}
 </style>
+<link rel="stylesheet" href="/css/clay3d.css">
 </head>
 <body>
 
@@ -176,10 +177,12 @@ footer{border-top:1px solid var(--hairline);padding:40px 5% 32px}
   </div>
 </nav>
 
-<div class="page-hero-banner">
+<div class="page-hero-banner clay3d c3-figs">
   <div class="phb-frame">
-    <img class="phb-img" src="img/banners/banner-efiry-fast.webp" alt="Швидкі стріми Базар Толока — кролик і ворон швидко показують товари" loading="eager">
+    <img class="phb-img" src="img/clay3d/bg/efiry-fast.webp" alt="" aria-hidden="true" loading="eager">
+    <img class="phb-img c3-fig" src="img/clay3d/fig/efiry-fast.webp" alt="Швидкі стріми Базар Толока — кролик і ворон швидко показують товари" loading="eager">
     <div class="phb-fade"></div>
+    <div class="c3-chips" aria-hidden="true"><span class="c3-chip r p1">● LIVE</span></div>
     <div class="phb-content">
       <div class="eyebrow">Блискавичний темп</div>
       <h1>Швидкі <em>стріми</em></h1>
@@ -311,5 +314,6 @@ footer{border-top:1px solid var(--hairline);padding:40px 5% 32px}
   });
 })();
 </script>
+<script src="/js/clay3d.js" defer></script>
 </body>
 </html>
