@@ -182,6 +182,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 .page-hero-banner .phb-img{object-position:80% 50%}
 </style>
 <script src="/js/bazar-order.js"></script>
+<link rel="stylesheet" href="/css/clay3d.css">
 </head>
 <body>
 
@@ -208,10 +209,11 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 </div>
 
 <!-- HERO -->
-<div class="page-hero-banner">
+<div class="page-hero-banner clay3d">
   <div class="phb-frame">
     <img class="phb-img" src="img/banners/banner-investors.webp" alt="Кіт-інвестор Базар Толока розслабляється на пляжі — інвестуй з нами і розслабляйся" loading="eager">
     <div class="phb-fade"></div>
+    <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">Google Play ✓</span><span class="c3-chip p2">0% комісії</span></div>
     <div class="phb-content">
       <div class="hero-chip">💰 Інвесторам та партнерам</div>
       <h1>Інвестуй з нами <em>і розслабляйся</em></h1>
@@ -442,5 +444,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTyModal
   </div>
 </div>
 
+<script src="/js/clay3d.js" defer></script>
 </body>
 </html>
