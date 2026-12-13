@@ -1,0 +1,79 @@
+/* Глиняний 3D: обʼємні банери, глиняні плашки і кнопки, що вдавлюються.
+   Шари рухаються за курсором (js/clay3d.js). Без JS усе виглядає статично і коректно. */
+.clay3d{--mx:0;--my:0}
+.clay3d .phb-frame,.clay3d .c3-frame{
+  border-radius:28px;
+  box-shadow:inset 0 0 0 1px rgba(255,220,160,.16),inset 0 2px 0 rgba(255,232,190,.22),
+             0 9px 0 #2b1709,0 9px 0 1px rgba(0,0,0,.35),0 26px 46px rgba(0,0,0,.45)}
+.clay3d .phb-img,.clay3d .c3-art{
+  transform:translate3d(calc(var(--mx)*-10px),calc(var(--my)*-6px),0) scale(1.06);
+  transition:transform .35s ease-out;will-change:transform}
+.clay3d .phb-fade{z-index:1}
+.clay3d .phb-content{z-index:3}
+.c3-chips{position:absolute;inset:0;z-index:2;pointer-events:none;
+  transform:translate3d(calc(var(--mx)*-30px),calc(var(--my)*-18px),0);transition:transform .35s ease-out}
+.c3-chip{position:absolute;font-family:'Unbounded',sans-serif;font-weight:900;white-space:nowrap;
+  font-size:clamp(11px,1.25vw,17px);color:#3a1d05;border-radius:20px;padding:.5em .85em;
+  background:linear-gradient(160deg,#ffe0a3 0%,#f0b24c 55%,#d98a1c 100%);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -6px 10px rgba(120,60,0,.35),0 7px 0 #8f560b,0 18px 26px rgba(0,0,0,.5);
+  animation:c3bob 6s ease-in-out infinite}
+.c3-chip.g{background:linear-gradient(160deg,#b8ffdf 0%,#47d79c 55%,#1fa670 100%);color:#053b24;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -6px 10px rgba(0,70,40,.35),0 7px 0 #0f6b45,0 18px 26px rgba(0,0,0,.5)}
+.c3-chip.r{background:linear-gradient(160deg,#ffb3a8 0%,#ef5a4a 55%,#c8382a 100%);color:#fff;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -6px 10px rgba(90,0,0,.35),0 7px 0 #7f1f15,0 18px 26px rgba(0,0,0,.5)}
+.c3-chip.p1{right:33%;top:13%;rotate:-7deg}
+.c3-chip.p2{right:4%;top:60%;rotate:6deg;animation-delay:-2s}
+.c3-chip.p3{right:29%;bottom:12%;rotate:4deg;animation-delay:-4s}
+@keyframes c3bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+
+/* Обʼємний заголовок, наче виліплений */
+.clay3d .phb-content h1,.c3-title{color:#FFF1D6;
+  text-shadow:0 1px 0 #d8b47a,0 2px 0 #c49d61,0 3px 0 #a9824a,0 4px 0 #8c6634,0 5px 0 #6b4a20,0 12px 18px rgba(0,0,0,.6)}
+.clay3d .phb-content h1 .red,.clay3d .phb-content h1 b,.clay3d .phb-content h1 em,.c3-title span{color:#FFC960;font-style:normal;
+  text-shadow:0 1px 0 #e2a63c,0 2px 0 #cf9128,0 3px 0 #b67b17,0 4px 0 #99640c,0 5px 0 #7a4d05,0 12px 18px rgba(0,0,0,.6)}
+:root[data-theme="light"] .c3-title{color:#2A1810;text-shadow:0 1px 0 #e6c898,0 2px 0 #d9b680,0 3px 0 #c9a068,0 4px 0 #b88a50,0 10px 16px rgba(90,50,10,.25)}
+:root[data-theme="light"] .c3-title span{color:#B8700C;text-shadow:0 1px 0 #f0c070,0 2px 0 #e0a850,0 3px 0 #cc9038,0 4px 0 #b07420,0 10px 16px rgba(90,50,10,.25)}
+
+/* Глиняні кнопки, що вдавлюються */
+.c3-btn,.ld-btn,.clay3d .hero-btn{--c1:#a9ffd8;--c2:#3fd398;--c3:#1fa670;--edge:#0d5f3d;--ink:#03301c;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0!important;cursor:pointer;text-decoration:none;
+  font-family:'Unbounded',sans-serif;font-weight:900;font-size:12px;letter-spacing:.5px;color:var(--ink)!important;
+  padding:14px 26px;border-radius:999px;background:linear-gradient(180deg,var(--c1),var(--c2) 55%,var(--c3))!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 8px rgba(0,0,0,.18),0 6px 0 var(--edge),0 14px 22px rgba(0,0,0,.4);
+  transform:translateY(0);transition:transform .12s,box-shadow .12s;opacity:1!important;margin-bottom:6px}
+.c3-btn:hover,.ld-btn:hover,.clay3d .hero-btn:hover{transform:translateY(-2px);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 8px rgba(0,0,0,.18),0 8px 0 var(--edge),0 20px 28px rgba(0,0,0,.45)}
+.c3-btn:active,.ld-btn:active,.clay3d .hero-btn:active{transform:translateY(5px);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(0,0,0,.2),0 1px 0 var(--edge),0 4px 8px rgba(0,0,0,.35)}
+.c3-btn.amber,.clay3d .hero-btn{--c1:#ffd890;--c2:#f0a63a;--c3:#c97e14;--edge:#8a5208;--ink:#2b1400}
+.c3-btn.ghost,.ld-btn.ghost{--c1:#5a3619;--c2:#43260f;--c3:#2e1a0a;--edge:#140a04;--ink:#ffd890}
+.c3-btn:focus-visible,.ld-btn:focus-visible{outline:3px solid #FFC960;outline-offset:3px}
+
+/* Головна: панорама як обʼємна сцена */
+.site-banner.clay3d{max-width:1240px;margin:14px auto 0;padding:0 3%;box-sizing:border-box;line-height:0}
+.site-banner.clay3d .c3-frame{position:relative;overflow:hidden;line-height:0}
+.site-banner.clay3d .c3-art{display:block;width:100%;height:auto}
+.site-banner.clay3d .c3-chip.p1{right:auto;left:4%;top:55%;rotate:-6deg}
+.site-banner.clay3d .c3-chip.p2{right:4%;top:auto;bottom:10%}
+.site-banner.clay3d .c3-chip.p3{right:6%;bottom:auto;top:12%}
+
+@media(max-width:640px){
+  .c3-chip{font-size:11px;padding:.45em .7em;border-radius:14px}
+  .clay3d .c3-chip.p3{display:none}
+  .page-hero-banner.clay3d .c3-chip.p1{right:auto;left:5%;top:7%}
+  .page-hero-banner.clay3d .c3-chip.p2{right:5%;top:7%}
+  .site-banner.clay3d{padding:0 10px}
+  .clay3d .phb-frame,.clay3d .c3-frame{border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .c3-chip{animation:none}
+  .clay3d .phb-img,.clay3d .c3-art,.c3-chips{transition:none;transform:none}
+}
+
+/* Фото-картки на головній: товщина знизу і натискання */
+.hero-banners .hbanner-photo{box-shadow:inset 0 0 0 1px rgba(255,220,160,.14),inset 0 2px 0 rgba(255,232,190,.18),0 7px 0 #2b1709,0 18px 30px rgba(0,0,0,.4);
+  transition:transform .14s,box-shadow .14s}
+.hero-banners .hbanner-photo:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(255,220,160,.18),inset 0 2px 0 rgba(255,232,190,.22),0 10px 0 #2b1709,0 26px 38px rgba(0,0,0,.45)}
+.hero-banners .hbanner-photo:active{transform:translateY(5px);box-shadow:inset 0 0 0 1px rgba(255,220,160,.14),0 2px 0 #2b1709,0 6px 12px rgba(0,0,0,.35)}
+:root[data-theme="light"] .clay3d .phb-frame,:root[data-theme="light"] .clay3d .c3-frame,:root[data-theme="light"] .hero-banners .hbanner-photo{
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 8px 0 #b98d55,0 20px 34px rgba(90,50,10,.3)}

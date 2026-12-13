@@ -388,6 +388,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%;margin-top:0}
 /* герой банера справа: не обрізати на телефоні */
 .page-hero-banner .phb-img{object-position:80% 50%}
 </style>
+<link rel="stylesheet" href="/css/clay3d.css">
 </head>
 <body>
 
@@ -403,10 +404,11 @@ footer{border-top:1px solid var(--border);padding:32px 5%;margin-top:0}
   <div class="nav-right"><button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути тему">🌙</button><a href="https://play.google.com/store/apps/details?id=ua.toloka.bazar&referrer=utm_source%3Dweb" class="ncta">GOOGLE PLAY →</a></div>
   </nav>
 
-<div class="page-hero-banner">
+<div class="page-hero-banner clay3d">
   <div class="phb-frame">
     <img class="phb-img" src="img/banners/banner-efiry-live.webp" alt="Продавець веде відео-ефір на Базар Толока" loading="eager">
     <div class="phb-fade"></div>
+    <div class="c3-chips" aria-hidden="true"><span class="c3-chip r p1">TikTok → Базар</span><span class="c3-chip g p2">0% комісії</span><span class="c3-chip p3">5 хв</span></div>
     <div class="phb-content">
       <div class="hero-chip">🎬 Для продавців з TikTok</div>
       <h1>Куди перейти торгувати з TikTok? <span class="red">На Базар</span></h1>
@@ -487,5 +489,6 @@ function ldSend(e){
   return false;
 }
 </script>
+<script src="/js/clay3d.js" defer></script>
 </body>
 </html>

@@ -890,6 +890,7 @@ footer{border-top:1px solid var(--border);padding:40px 5%}
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/clay3d.css">
 </head>
 <body>
 
@@ -908,17 +909,20 @@ footer{border-top:1px solid var(--border);padding:40px 5%}
   <div class="nav-right"><button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути тему">🌙</button></div>
   </nav>
 
-<div class="site-banner">
+<div class="site-banner clay3d">
+  <div class="c3-frame">
   <picture>
     <source media="(max-width:640px)" srcset="img/banners/site-banner-mobile.webp">
-    <img src="img/banners/site-banner.webp" alt="Базар Толока — разом ми зможемо більше" loading="eager">
+    <img class="c3-art" src="img/banners/site-banner.webp" alt="Базар Толока — разом ми зможемо більше" loading="eager">
   </picture>
+  <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">0% комісії</span><span class="c3-chip p2">150 ₴ ✓ ФОП</span><span class="c3-chip r p3">● LIVE</span></div>
+  </div>
 </div>
 
 <!-- ПРОДАВЦЯМ: ГОЛОВНА ПРОПОЗИЦІЯ -->
 <section class="sh" id="prodavtsyam">
   <div class="sh-badge">Для продавців з інших платформ</div>
-  <h1 class="sh-title">Український маркетплейс, де ваш продаж — <span>без комісії</span></h1>
+  <h1 class="sh-title c3-title">Український маркетплейс, де ваш продаж — <span>без комісії</span></h1>
   <p class="sh-sub">Переходьте з TikTok, Instagram, Prom чи Rozetka. Покупець платить вам напряму, а Базар бере лише фіксовану абонплату від 150 ₴ на місяць.</p>
   <div class="sh-chips">
     <span class="sh-chip">✓ Комісія 0%</span>
@@ -926,8 +930,8 @@ footer{border-top:1px solid var(--border);padding:40px 5%}
     <span class="sh-chip">✓ Імпорт з TikTok та Instagram за 5 хвилин</span>
   </div>
   <div class="sh-btns">
-    <button type="button" class="hbtn hbtn-amber" onclick="openSellerModal()" style="border:none;cursor:pointer"><span class="hbtn-ico">🌾</span>Стати продавцем<span class="hbtn-arr">→</span></button>
-    <a href="/sales#pereyizd" class="hbtn hbtn-ghost"><span class="hbtn-ico">🚚</span>Акція «Переїзд»<span class="hbtn-arr">→</span></a>
+    <button type="button" class="hbtn hbtn-amber c3-btn amber" onclick="openSellerModal()" style="border:none;cursor:pointer"><span class="hbtn-ico">🌾</span>Стати продавцем<span class="hbtn-arr">→</span></button>
+    <a href="/sales#pereyizd" class="hbtn hbtn-ghost c3-btn ghost"><span class="hbtn-ico">🚚</span>Акція «Переїзд»<span class="hbtn-arr">→</span></a>
   </div>
 
   <div class="sh-from">
@@ -1391,5 +1395,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTyModal
   </div>
 </div>
 
+<script src="/js/clay3d.js" defer></script>
 </body>
 </html>
