@@ -155,13 +155,18 @@
 /* Банер-картинка на сторінці «Про нас» */
 .page-banner.clay3d img{border-radius:28px;
   box-shadow:inset 0 0 0 1px rgba(255,220,160,.16),0 9px 0 #2b1709,0 9px 0 1px rgba(0,0,0,.35),0 26px 46px rgba(0,0,0,.45)}
+.page-banner.c3-pb .c3-pbf{position:relative;aspect-ratio:1400/324;border-radius:28px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,220,160,.16),0 9px 0 #2b1709,0 9px 0 1px rgba(0,0,0,.35),0 26px 46px rgba(0,0,0,.45)}
+.page-banner.c3-pb .c3-pbf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;
+  transform:translate3d(calc(var(--mx)*-8px),0,0) scale(1.06);transition:transform .35s ease-out;will-change:transform}
+.page-banner.c3-pb .c3-pbf img.c3-fig{transform:translate3d(calc(var(--mx)*-24px),0,0) scale(1.06)}
 /* Верхній банер на всіх сторінках (як на головній) */
 .site-banner.clay3d.c3-top{margin-top:14px;margin-bottom:18px}
 @media(max-width:640px){
   .page-hero-banner.c3-figs .c3-chip.p2{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .c3-hb>.hb-bg,.c3-hb>.hb-fig,.c3-figs .phb-img{transition:none;transform:none}
+  .c3-hb>.hb-bg,.c3-hb>.hb-fig,.c3-figs .phb-img,.c3-pb .c3-pbf img{transition:none;transform:none}
 }
 .page-hero-banner.c3-figs .c3-chip.p1,.page-hero-banner.clay3d:not(.c3-layered) .c3-chip.p1{right:auto;left:46%;top:10%}
 .page-hero-banner.c3-figs .c3-chip.p2{right:auto;left:47%;top:auto;bottom:12%}
