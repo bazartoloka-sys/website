@@ -107,6 +107,7 @@ footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center}
 /* герой банера справа: не обрізати на телефоні */
 .page-hero-banner .phb-img{object-position:80% 50%}
 </style>
+<link rel="stylesheet" href="/css/clay3d.css">
 </head>
 <body>
 <nav class="nav">
@@ -114,9 +115,10 @@ footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center}
   <div class="nav-right"><button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути тему">🌙</button><a href="/" class="nav-back">← Головна</a></div>
   </nav>
 
-<div class="page-hero-banner">
+<div class="page-hero-banner clay3d c3-figs">
   <div class="phb-frame">
-    <img class="phb-img" src="img/banners/banner-delete-account.webp" alt="Панас замітає файли — видалення акаунта Базар Толока" loading="eager">
+    <img class="phb-img" src="img/clay3d/bg/delete-account.webp" alt="" aria-hidden="true" loading="eager">
+    <img class="phb-img c3-fig" src="img/clay3d/fig/delete-account.webp" alt="Панас замітає файли — видалення акаунта Базар Толока" loading="eager">
     <div class="phb-fade"></div>
     <div class="phb-content">
       <div class="phb-label">Керування акаунтом</div>
@@ -283,4 +285,5 @@ function setLang(lang,btn){
 })();
 </script>
 
+<script src="/js/clay3d.js" defer></script>
 </body></html>

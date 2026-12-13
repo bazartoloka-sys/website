@@ -210,6 +210,7 @@ footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center}
 /* герой банера справа: не обрізати на телефоні */
 .page-hero-banner .phb-img{object-position:80% 50%}
 </style>
+<link rel="stylesheet" href="/css/clay3d.css">
 </head>
 <body>
 
@@ -219,9 +220,10 @@ footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center}
   <div class="nav-right"><button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути тему">🌙</button><a href="https://play.google.com/store/apps/details?id=ua.toloka.bazar&referrer=utm_source%3Dweb" class="ncta">GOOGLE PLAY →</a></div>
   </nav>
 
-<div class="page-hero-banner">
+<div class="page-hero-banner clay3d c3-figs">
   <div class="phb-frame">
-    <img class="phb-img" src="img/banners/banner-panas-faq.webp" alt="Панас відповідає — питання і відповіді для продавців та покупців Базар Толока" loading="eager">
+    <img class="phb-img" src="img/clay3d/bg/panas-faq.webp" alt="" aria-hidden="true" loading="eager">
+    <img class="phb-img c3-fig" src="img/clay3d/fig/panas-faq.webp" alt="Панас відповідає — питання і відповіді для продавців та покупців Базар Толока" loading="eager">
     <div class="phb-fade"></div>
     <div class="phb-content">
       <h1>Ваші питання, Панас відповідає</h1>
@@ -769,5 +771,6 @@ cw.addEventListener('touchend',e=>{
 })();
 </script>
 
+<script src="/js/clay3d.js" defer></script>
 </body>
 </html>

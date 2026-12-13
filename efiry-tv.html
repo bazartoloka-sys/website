@@ -152,6 +152,7 @@ footer{border-top:1px solid var(--hairline);padding:40px 5% 32px}
 /* герой банера справа: не обрізати на телефоні */
 .page-hero-banner .phb-img{object-position:80% 50%}
 </style>
+<link rel="stylesheet" href="/css/clay3d.css">
 </head>
 <body>
 
@@ -173,9 +174,10 @@ footer{border-top:1px solid var(--hairline);padding:40px 5% 32px}
   </div>
 </nav>
 
-<div class="page-hero-banner">
+<div class="page-hero-banner clay3d c3-figs">
   <div class="phb-frame">
-    <img class="phb-img" src="img/banners/banner-efiry-tv.webp" alt="Базар TV — ворон дивиться записи ефірів як кіно" loading="eager">
+    <img class="phb-img" src="img/clay3d/bg/efiry-tv.webp" alt="" aria-hidden="true" loading="eager">
+    <img class="phb-img c3-fig" src="img/clay3d/fig/efiry-tv.webp" alt="Базар TV — ворон дивиться записи ефірів як кіно" loading="eager">
     <div class="phb-fade"></div>
     <div class="phb-content">
       <div class="eyebrow">Архів ефірів</div>
@@ -304,5 +306,6 @@ footer{border-top:1px solid var(--hairline);padding:40px 5% 32px}
   });
 })();
 </script>
+<script src="/js/clay3d.js" defer></script>
 </body>
 </html>
