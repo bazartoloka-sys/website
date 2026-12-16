@@ -166,3 +166,41 @@
 .page-hero-banner.c3-figs .c3-chip.p1,.page-hero-banner.clay3d:not(.c3-layered) .c3-chip.p1{right:auto;left:46%;top:10%}
 .page-hero-banner.c3-figs .c3-chip.p2{right:auto;left:47%;top:auto;bottom:12%}
 @media(max-width:640px){.page-hero-banner.c3-figs .c3-chip.p1{left:5%;top:7%}}
+
+/* ===== Шапка від краю до краю (16.12.2026) =====
+   Одна шапка на сторінку на всю ширину екрана, висота обмежена, щоб під нею було видно початок сторінки.
+   Текст у шапці стоїть на одній лінії з колонкою сторінки (--tx). */
+.site-banner.clay3d,.page-hero-banner.clay3d,.page-banner.clay3d{
+  --tx:max(5vw,calc(55vw - 600px));
+  max-width:none;width:100%;margin:0 0 18px;padding:0;box-sizing:border-box}
+.site-banner.clay3d.c3-top{margin:0 0 18px}
+.site-banner.clay3d .c3-frame,.page-hero-banner.clay3d .phb-frame,.page-banner.clay3d img{
+  border-radius:0;box-shadow:0 6px 0 #2b1709,0 16px 30px rgba(0,0,0,.4)}
+:root[data-theme="light"] .site-banner.clay3d .c3-frame,
+:root[data-theme="light"] .page-hero-banner.clay3d .phb-frame,
+:root[data-theme="light"] .page-banner.clay3d img{box-shadow:0 6px 0 #b98d55,0 16px 28px rgba(90,50,10,.25)}
+
+/* Головна шапка */
+.site-banner.c3-layered .c3-frame{aspect-ratio:auto;height:clamp(320px,41.67vw,58vh)}
+
+/* Шапка «Про нас»: одна картинка */
+.page-banner.clay3d img{width:100%;height:clamp(200px,23.15vw,58vh);object-fit:cover;object-position:72% 50%;display:block}
+
+@media(min-width:641px){
+  .site-banner .c3-homefade{background:linear-gradient(90deg,rgba(14,8,4,.82) 0,rgba(14,8,4,.5) calc(var(--tx) + 380px),rgba(14,8,4,0) calc(var(--tx) + 760px))}
+  .site-banner.clay3d .c3-slogan{left:var(--tx)}
+  .site-banner.c3-layered .c3-chip.p2{left:var(--tx)}
+  .site-banner.c3-layered .c3-chip.p3{left:max(43%,calc(var(--tx) + 640px))}
+
+  .page-hero-banner.clay3d .phb-frame{aspect-ratio:auto;height:clamp(300px,23.15vw,58vh)}
+  .page-hero-banner.c3-layered .phb-frame{height:clamp(320px,26vw,58vh)}
+  .page-hero-banner.clay3d:not(.c3-layered) .phb-img{object-position:75% 50%}
+  .page-hero-banner.clay3d .phb-fade{background:linear-gradient(90deg,rgba(10,6,3,.9) 0,rgba(10,6,3,.6) calc(var(--tx) + 360px),rgba(10,6,3,.1) calc(var(--tx) + 680px),transparent calc(var(--tx) + 900px))}
+  .page-hero-banner.clay3d .phb-content{padding:0 3% 0 var(--tx);max-width:calc(var(--tx) + 560px)}
+  .page-hero-banner.c3-figs .c3-chip.p1,.page-hero-banner.clay3d:not(.c3-layered) .c3-chip.p1{left:max(46%,calc(var(--tx) + 580px))}
+  .page-hero-banner.c3-figs .c3-chip.p2{left:max(47%,calc(var(--tx) + 590px))}
+}
+@media(max-width:640px){
+  .site-banner.c3-layered .c3-frame{height:min(125vw,60vh)}
+}
+.breadcrumb + .page-hero-banner.clay3d{margin-top:14px}
