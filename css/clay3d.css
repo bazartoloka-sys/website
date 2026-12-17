@@ -218,3 +218,24 @@
   .c3-head .c3-slogan{margin:0;padding:16px 20px 26px;max-width:none;transform:none}
   .c3-cap h1{font-size:clamp(24px,7vw,30px)}
 }
+
+/* ===== Сцена сторінки в шапці (17.12.2026) =====
+   Картинка сцени на всю ширину, заголовок намальований у ній.
+   На телефоні — обрізка 4:5 без напису, заголовок і підпис під сценою. */
+.sc-head{background:#1d1108;overflow:hidden}
+.sc-head .sc-pic{position:relative;display:block;aspect-ratio:3061/1312;max-height:58vh;width:100%;overflow:hidden}
+.sc-head .sc-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--py,35%);display:block}
+.sc-head .sc-look{opacity:0;transition:opacity .35s ease}
+.sc-head:hover .sc-look{opacity:1}
+.sc-head .c3-slogan.sc-lead{max-width:min(620px,60%);padding:22px 0 30px}
+.sc-head .sc-h1,.sc-head .sc-h1only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(hover:none){.sc-head .sc-look{animation:sc-look 6s ease-in-out infinite}}
+@keyframes sc-look{0%,55%{opacity:0}62%,88%{opacity:1}95%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sc-head .sc-look{animation:none;transition:none}}
+@media(max-width:600px){
+  .sc-head .sc-pic{aspect-ratio:4/5;max-height:none}
+  .sc-head .sc-art{object-position:50% 50%}
+  .sc-head .c3-slogan.sc-lead{max-width:none;margin:0;padding:16px 20px 26px}
+  .sc-head .sc-h1,.sc-head .sc-h1only{position:static!important;width:auto;height:auto;margin:0 0 10px;overflow:visible;clip:auto;white-space:normal}
+  .sc-head .sc-h1only{padding:16px 20px 22px;margin:0}
+}
