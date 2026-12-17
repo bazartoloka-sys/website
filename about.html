@@ -193,7 +193,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 .fcontact a{font-size:13px;color:var(--cream2)}
 .fcopy{font-size:11px;color:var(--cream4)}
 
-@media(max-width:700px){
+@media(max-width:600px){
   .nlinks{display:none}
   .stats-band{grid-template-columns:repeat(2,1fr)}
   .values-grid{grid-template-columns:1fr}
@@ -202,7 +202,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
   .about-hero{padding:40px 4% 40px}
   .art-body{padding:0 4% 60px}
 }
-@media(max-width:480px){
+@media(max-width:600px){
   .tech-grid{grid-template-columns:1fr 1fr}
   .stats-band{grid-template-columns:1fr 1fr}
 }
@@ -218,6 +218,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 .site-banner img{width:100%;height:auto;display:block}
 </style>
 <link rel="stylesheet" href="/css/clay3d.css">
+<link rel="stylesheet" href="/css/layout.css">
 </head>
 <body>
 
@@ -237,18 +238,20 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
   </div>
 </nav>
 
-<div class="site-banner clay3d c3-layered c3-top">
+<div class="c3-head clay3d c3-layered">
   <div class="c3-frame">
-  <picture>
-    <source media="(max-width:640px)" srcset="img/clay3d/hall-4x5.webp">
-    <img class="c3-art" src="img/clay3d/hall-21x9.webp" alt="Глиняний зал Базар Толока з ятками" loading="eager">
-  </picture>
-  <div class="c3-homefade"></div>
-  <div class="c3-stand"><img class="c3-hero" src="img/clay3d/panas-wave.webp" alt="Панас вітається" loading="eager"></div>
-  <img class="c3-prop" src="img/clay3d/prop-basket.webp" alt="" aria-hidden="true">
-  <img class="c3-prop c3-prop2" src="img/clay3d/prop-coins.webp" alt="" aria-hidden="true">
-  <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">0% комісії</span><span class="c3-chip p2">150 ₴ ✓ ФОП</span><span class="c3-chip r p3">● LIVE</span></div>
-  <div class="c3-slogan"><div class="c3-brand">Базар Толока</div><div class="c3-motto">Разом ми зможемо <b>більше!</b></div></div>
+    <div class="c3-scene">
+      <picture>
+        <source media="(max-width:600px)" srcset="img/clay3d/hall-4x5.webp">
+        <img class="c3-art" src="img/clay3d/hall-21x9.webp" alt="Глиняний зал Базар Толока з ятками" loading="eager">
+      </picture>
+      <div class="c3-homefade"></div>
+      <div class="c3-stand"><img class="c3-hero" src="img/clay3d/panas-wave.webp" alt="Панас вітається" loading="eager"></div>
+      <img class="c3-prop" src="img/clay3d/prop-basket.webp" alt="" aria-hidden="true">
+      <img class="c3-prop c3-prop2" src="img/clay3d/prop-coins.webp" alt="" aria-hidden="true">
+      <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">0% комісії</span><span class="c3-chip p2">150 ₴ ✓ ФОП</span><span class="c3-chip r p3">● LIVE</span></div>
+    </div>
+    <div class="c3-slogan"><div class="c3-brand">Базар Толока</div><div class="c3-motto">Разом ми зможемо <b>більше!</b></div></div>
   </div>
 </div>
 
@@ -266,9 +269,6 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
   <p class="hero-lead">Базар Толока — перший український маркетплейс, де покупець платить продавцю напряму, продавець отримує повну суму, а кожен продавець перевірений платежем з рахунку свого ФОП чи компанії.</p>
 </div>
 
-<div class="page-banner clay3d">
-  <img src="img/banners/banner-about.webp" alt="Панас — Базар Толока, зроблено в Україні" loading="lazy">
-</div>
 
 <!-- STATS -->
 <div style="padding:0 5%;max-width:1200px;margin:0 auto 72px;box-sizing:border-box">

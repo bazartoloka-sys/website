@@ -133,7 +133,7 @@ a{color:var(--green)}
 .page-hero-banner .phb-content .phb-label{font-size:10px;font-weight:700;letter-spacing:3px;color:var(--green);text-transform:uppercase;margin-bottom:10px}
 .page-hero-banner .phb-content h1{font-family:'Unbounded',sans-serif;font-size:clamp(20px,2.8vw,34px);font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:6px;color:#fff}
 .page-hero-banner .phb-content .phb-sub{font-size:clamp(11px,1vw,14px);color:rgba(255,255,255,.8);max-width:460px;margin:0;line-height:1.5}
-@media(max-width:640px){
+@media(max-width:600px){
   .page-hero-banner .phb-frame{aspect-ratio:auto;min-height:300px}
   .page-hero-banner .phb-fade{background:linear-gradient(180deg, rgba(10,6,3,.15) 0%, rgba(10,6,3,.55) 48%, rgba(10,6,3,.94) 100%)}
   .page-hero-banner .phb-content{padding:22px 20px;justify-content:flex-end;max-width:100%}
@@ -171,6 +171,7 @@ footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center}
 .page-hero-banner .phb-img{object-position:80% 50%}
 </style>
 <link rel="stylesheet" href="/css/clay3d.css">
+<link rel="stylesheet" href="/css/layout.css">
 </head>
 <body>
 <nav class="nav">
@@ -178,11 +179,19 @@ footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center}
   <div class="nav-right"><button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути тему">🌙</button><a href="/" class="nav-back">← Головна</a></div>
   </nav>
 
-<div class="page-hero-banner clay3d">
-  <div class="phb-frame">
-    <img class="phb-img" src="img/banners/banner-privacy.webp" alt="Ворон Базар Толока обробляє дані — політика конфіденційності" loading="eager">
-    <div class="phb-fade"></div>
-    <div class="phb-content">
+<div class="c3-head clay3d c3-layered c3-hascap">
+  <div class="c3-frame">
+    <div class="c3-scene">
+      <picture>
+        <source media="(max-width:600px)" srcset="img/clay3d/hall-4x5.webp">
+        <img class="c3-art" src="img/clay3d/hall-21x9.webp" alt="Глиняний зал Базар Толока з ятками" loading="eager">
+      </picture>
+      <div class="c3-homefade"></div>
+      <div class="c3-stand"><img class="c3-hero" src="img/clay3d/panas-wave.webp" alt="Панас вітається" loading="eager"></div>
+      <img class="c3-prop" src="img/clay3d/prop-basket.webp" alt="" aria-hidden="true">
+      <img class="c3-prop c3-prop2" src="img/clay3d/prop-coins.webp" alt="" aria-hidden="true">
+    </div>
+    <div class="c3-slogan c3-cap phb-content">
       <div class="phb-label">Юридичний документ</div>
       <h1>Політика конфіденційності</h1>
       <p class="phb-sub">Як ми збираємо, використовуємо та захищаємо ваші дані</p>

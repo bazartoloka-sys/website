@@ -57,7 +57,7 @@
 .site-banner.clay3d .c3-chip.p2{right:4%;top:auto;bottom:10%}
 .site-banner.clay3d .c3-chip.p3{right:6%;bottom:auto;top:12%}
 
-@media(max-width:640px){
+@media(max-width:600px){
   .c3-chip{font-size:11px;padding:.45em .7em;border-radius:14px}
   .clay3d .c3-chip.p3{display:none}
   .page-hero-banner.clay3d .c3-chip.p1{right:auto;left:5%;top:7%}
@@ -114,7 +114,7 @@
 .c3-motto b{color:#FFC960}
 
 /* Телефон: зверху сцена (Панас стоїть на підлозі), нижче текст і кнопки */
-@media(max-width:640px){
+@media(max-width:600px){
   .page-hero-banner.c3-layered .phb-frame{padding-top:220px;min-height:0;background:#1d1108}
   .page-hero-banner.c3-layered .phb-content{justify-content:flex-start;height:auto;padding-top:14px}
   .page-hero-banner.c3-layered .phb-fade{background:linear-gradient(180deg,rgba(10,6,3,0) 0,rgba(10,6,3,0) 220px,#5a3418 220px,#3a2210 226px,#1d1108 226px)}
@@ -157,7 +157,7 @@
   box-shadow:inset 0 0 0 1px rgba(255,220,160,.16),0 9px 0 #2b1709,0 9px 0 1px rgba(0,0,0,.35),0 26px 46px rgba(0,0,0,.45)}
 /* Верхній банер на всіх сторінках (як на головній) */
 .site-banner.clay3d.c3-top{margin-top:14px;margin-bottom:18px}
-@media(max-width:640px){
+@media(max-width:600px){
   .page-hero-banner.c3-figs .c3-chip.p2{display:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -165,4 +165,56 @@
 }
 .page-hero-banner.c3-figs .c3-chip.p1,.page-hero-banner.clay3d:not(.c3-layered) .c3-chip.p1{right:auto;left:46%;top:10%}
 .page-hero-banner.c3-figs .c3-chip.p2{right:auto;left:47%;top:auto;bottom:12%}
-@media(max-width:640px){.page-hero-banner.c3-figs .c3-chip.p1{left:5%;top:7%}}
+@media(max-width:600px){.page-hero-banner.c3-figs .c3-chip.p1{left:5%;top:7%}}
+
+/* ===== Єдина шапка на всіх сторінках (17.12.2026) =====
+   Одна сцена головної: зал + Панас + предмети окремими шарами, від краю до краю екрана.
+   Підпис (назва бренду або заголовок сторінки) завжди на одному місці: зліва, на лінії колонки сторінки.
+   Компʼютер і планшет: підпис поверх сцени. Телефон: сцена зверху, підпис під нею. */
+.c3-head{--tx:max(5vw,calc(55vw - 600px));position:relative;width:100%;margin:0 0 18px;line-height:normal}
+.c3-head .c3-frame{position:relative;display:flex;align-items:center;min-height:clamp(320px,41.67vw,58vh);
+  overflow:hidden;border-radius:0;background:#1d1108;box-shadow:0 6px 0 #2b1709,0 16px 30px rgba(0,0,0,.4)}
+:root[data-theme="light"] .c3-head .c3-frame{box-shadow:0 6px 0 #b98d55,0 16px 28px rgba(90,50,10,.25)}
+.c3-head .c3-scene{position:absolute;inset:0;overflow:hidden;line-height:0}
+.c3-head .c3-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 100%;display:block}
+.c3-head .c3-homefade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(14,8,4,.84) 0,rgba(14,8,4,.55) calc(var(--tx) + 380px),rgba(14,8,4,0) calc(var(--tx) + 780px))}
+.c3-head .c3-stand{right:5%;bottom:-1px;height:96%;z-index:2}
+.c3-head .c3-prop{right:33%;bottom:-1%;height:30%;z-index:2}
+.c3-head .c3-prop2{right:auto;left:42%;bottom:-1%;height:24%}
+.c3-head .c3-chips{z-index:3}
+.c3-head .c3-chip.p1{left:auto;right:34%;top:12%;bottom:auto}
+.c3-head .c3-chip.p2{right:auto;left:var(--tx);top:auto;bottom:12%}
+.c3-head .c3-chip.p3{right:auto;left:max(43%,calc(var(--tx) + 640px));top:auto;bottom:36%}
+.c3-head .c3-slogan{position:relative;z-index:4;left:auto;top:auto;translate:none;margin-left:var(--tx);
+  padding:40px 0;max-width:min(560px,52%);box-sizing:border-box}
+/* Заголовок сторінки в шапці */
+.c3-cap{display:block;height:auto;text-align:left}
+.c3-cap h1{font-family:'Unbounded',sans-serif;font-size:clamp(24px,3.2vw,42px);font-weight:900;line-height:1.08;letter-spacing:-1px;margin:0 0 10px}
+.clay3d .c3-cap h1 span{color:#FFC960;font-style:normal}
+.c3-cap .hero-chip,.c3-cap .hero-badge,.c3-cap .eyebrow,.c3-cap .phb-label{margin:0 0 14px}
+.c3-cap .phb-label{font-size:11px;font-weight:700;letter-spacing:3px;color:#47d79c;text-transform:uppercase}
+.c3-cap .phb-sub,.c3-cap .hero-sub{font-size:clamp(13px,1.15vw,16px);color:rgba(255,255,255,.88);max-width:480px;margin:0;line-height:1.55;text-align:left}
+.c3-cap .ld-cta,.c3-cap .btn,.c3-cap .hero-btn,.c3-cap .c3-btn{margin-top:18px}
+.c3-cap .ld-cta .ld-btn{margin-top:0}
+/* На сторінках із заголовком лишаємо один значок, щоб не налазив на текст */
+.c3-hascap .c3-chip.p1{right:auto;left:max(48%,calc(var(--tx) + 600px));top:10%}
+.c3-hascap .c3-chip.p2,.c3-hascap .c3-chip.p3,.c3-hascap .c3-prop2{display:none}
+/* Планшет */
+@media(max-width:1024px){
+  .c3-head .c3-slogan{max-width:min(520px,58%)}
+  .c3-hascap .c3-chip.p1{display:none}
+}
+/* Телефон: сцена зверху, підпис під нею */
+@media(max-width:600px){
+  .c3-head .c3-frame{display:block;min-height:0;background:linear-gradient(180deg,#2a170a,#1d1108)}
+  .c3-head .c3-scene{position:relative;height:min(96vw,50vh)}
+  .c3-head .c3-art{object-position:50% 100%}
+  .c3-head .c3-homefade{background:linear-gradient(180deg,rgba(14,8,4,0) 62%,rgba(29,17,8,.85) 100%)}
+  .c3-head .c3-stand{right:4%;height:94%}
+  .c3-head .c3-chip.p1,.c3-hascap .c3-chip.p1{display:inline-block;left:5%;right:auto;top:auto;bottom:26%}
+  .c3-head .c3-chip.p2{left:5%;bottom:10%}
+  .c3-head .c3-chip.p3{display:none}
+  .c3-head .c3-slogan{margin:0;padding:16px 20px 26px;max-width:none;transform:none}
+  .c3-cap h1{font-size:clamp(24px,7vw,30px)}
+}

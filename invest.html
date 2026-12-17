@@ -70,7 +70,7 @@ a{text-decoration:none}
 .page-hero-banner .phb-content h1 em{color:var(--amber);font-style:normal}
 .page-hero-banner .phb-content .phb-sub{font-size:clamp(11px,1vw,14px);color:rgba(255,255,255,.86);max-width:440px;margin:0 0 16px;line-height:1.5}
 .page-hero-banner .phb-content .hero-btn{align-self:flex-start}
-@media(max-width:640px){
+@media(max-width:600px){
   .page-hero-banner .phb-frame{aspect-ratio:auto;min-height:360px}
   .page-hero-banner .phb-fade{background:linear-gradient(180deg, rgba(10,6,3,.15) 0%, rgba(10,6,3,.55) 48%, rgba(10,6,3,.94) 100%)}
   .page-hero-banner .phb-content{padding:22px 20px;justify-content:flex-end;max-width:100%}
@@ -145,7 +145,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 .fcontact a{font-size:13px;color:var(--cream2)}
 .fcopy{font-size:11px;color:var(--cream4)}
 
-@media(max-width:700px){
+@media(max-width:600px){
   .nlinks{display:none}
   .stats-row{grid-template-columns:repeat(2,1fr)}
   .why-grid{grid-template-columns:1fr}
@@ -183,6 +183,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 </style>
 <script src="/js/bazar-order.js"></script>
 <link rel="stylesheet" href="/css/clay3d.css">
+<link rel="stylesheet" href="/css/layout.css">
 </head>
 <body>
 
@@ -204,25 +205,31 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
   </div>
 </nav>
 
-<div class="breadcrumb">
-  <a href="/">Головна</a><span>›</span><span>Інвесторам</span>
-</div>
-
 <!-- HERO -->
-<div class="page-hero-banner clay3d c3-layered">
-  <div class="phb-frame">
-    <img class="phb-img" src="img/clay3d/hall-wide.webp" alt="Глиняний зал базару з ятками" loading="eager">
-    <div class="phb-fade"></div>
-    <div class="c3-stand"><img class="c3-hero" src="img/clay3d/panas-pot.webp" alt="Панас тримає горщик з паростком з монет" loading="eager"></div>
-    <img class="c3-prop" src="img/clay3d/prop-coins.webp" alt="" aria-hidden="true" loading="lazy">
-    <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">Google Play ✓</span><span class="c3-chip p2">0% комісії</span></div>
-    <div class="phb-content">
+<div class="c3-head clay3d c3-layered c3-hascap">
+  <div class="c3-frame">
+    <div class="c3-scene">
+      <picture>
+        <source media="(max-width:600px)" srcset="img/clay3d/hall-4x5.webp">
+        <img class="c3-art" src="img/clay3d/hall-21x9.webp" alt="Глиняний зал Базар Толока з ятками" loading="eager">
+      </picture>
+      <div class="c3-homefade"></div>
+      <div class="c3-stand"><img class="c3-hero" src="img/clay3d/panas-wave.webp" alt="Панас вітається" loading="eager"></div>
+      <img class="c3-prop" src="img/clay3d/prop-basket.webp" alt="" aria-hidden="true">
+      <img class="c3-prop c3-prop2" src="img/clay3d/prop-coins.webp" alt="" aria-hidden="true">
+      <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">Google Play ✓</span></div>
+    </div>
+    <div class="c3-slogan c3-cap phb-content">
       <div class="hero-chip">💰 Інвесторам та партнерам</div>
       <h1>Інвестуй з нами <em>і розслабляйся</em></h1>
       <p class="phb-sub">Базар Толока будує національну інфраструктуру довіри для мільйонів угод між українцями. Ринок ще вільний — момент для входу зараз.</p>
       <a href="#форма" class="hero-btn">ЗАЛИШИТИ ЗАЯВКУ →</a>
     </div>
   </div>
+</div>
+
+<div class="breadcrumb">
+  <a href="/">Головна</a><span>›</span><span>Інвесторам</span>
 </div>
 
 <!-- STATS -->
