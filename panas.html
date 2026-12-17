@@ -209,16 +209,29 @@ footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center}
 
 /* герой банера справа: не обрізати на телефоні */
 .page-hero-banner .phb-img{object-position:80% 50%}
+
+/* ---- Спільне меню сайту (17.12.2026) ---- */
+.nlinks{display:flex;gap:22px}
+.nlinks a{font-size:12px;color:var(--cream3);font-weight:700;text-decoration:none;transition:color .2s}
+.nlinks a:hover{color:var(--cream)}
+@media(max-width:1024px){nav{height:auto;padding:12px 5%}}
 </style>
 <link rel="stylesheet" href="/css/clay3d.css">
 <link rel="stylesheet" href="/css/layout.css">
 </head>
 <body>
 
-<nav>
+<nav class="nav">
   <a href="/" class="nlogo">БАЗАР<b>.</b></a>
-  <a href="/" class="nav-back">← Головна</a>
-  <div class="nav-right"><button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути тему">🌙</button><a href="https://play.google.com/store/apps/details?id=ua.toloka.bazar&referrer=utm_source%3Dweb" class="ncta">GOOGLE PLAY →</a></div>
+  <div class="nlinks">
+    <a href="/">Головна</a>
+    <a href="/upgrade">Тарифи</a>
+    <a href="/efiry">Ефіри</a>
+    <a href="/blog">Блог</a>
+    <a href="/about">Про нас</a>
+    <a href="/support">Підтримка</a>
+  </div>
+  <div class="nav-right"><button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути тему">🌙</button><a href="https://play.google.com/store/apps/details?id=ua.toloka.bazar&amp;referrer=utm_source%3Dweb" class="ncta">GOOGLE PLAY →</a></div>
   </nav>
 
 <div class="c3-head clay3d sc-head">
@@ -657,6 +670,9 @@ footer{border-top:1px solid var(--border);padding:28px 5%;text-align:center}
     <a href="/offer">Оферта</a>
     <a href="/upgrade">Тарифи</a>
     <a href="/support">Підтримка</a>
+    <a href="/panas">Навчання</a>
+    <a href="/partners">Партнерам</a>
+    <a href="/sales">Акції</a>
   </div>
   <div class="fc">© 2026 Базар Толока · Зроблено в Україні 🇺🇦</div>
 </footer>
