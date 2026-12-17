@@ -48,9 +48,9 @@
   .stats-band,.stats-row,.it-stats,.istats,.tiktok-stats{grid-template-columns:repeat(2,1fr)}
 }
 
-/* ---- Дзвінок або чат через віджет Голосника (17.12.2026) ---- */
-.gl-call{max-width:640px;margin:48px auto;padding:28px 24px 20px;text-align:center;border-radius:24px;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.22);color:inherit}
+/* ---- Дзвінок або чат через віджет Голосника (17.12.2026). Без власної картки: віджет у вигляді «Комікс» сам малює кремову картку з кнопками ---- */
+.gl-call{max-width:460px;margin:48px auto;padding:0 16px;text-align:center;color:inherit}
 .gl-call-t{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2;margin:0 0 8px}
 .gl-call-s{font-size:15px;line-height:1.5;opacity:.85;margin:0 auto 16px;max-width:460px}
 .sh .gl-call{margin:28px auto}
-@media(max-width:600px){.gl-call{margin:32px 16px;padding:22px 16px 16px;border-radius:20px}}
+@media(max-width:600px){.gl-call{margin:32px auto}}
