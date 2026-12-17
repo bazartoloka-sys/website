@@ -156,7 +156,7 @@ a{text-decoration:none}
 .page-hero-banner .phb-content h1{font-family:'Unbounded',sans-serif;font-size:clamp(22px,3.2vw,40px);font-weight:900;line-height:1.08;letter-spacing:-1px;margin-bottom:8px;color:#fff}
 .page-hero-banner .phb-content h1 span{color:var(--green)}
 .page-hero-banner .phb-content .hero-sub{font-size:clamp(11px,1vw,14px);color:rgba(255,255,255,.86);max-width:460px;margin:0;line-height:1.5}
-@media(max-width:640px){
+@media(max-width:600px){
   .page-hero-banner .phb-frame{aspect-ratio:auto;min-height:420px}
   .page-hero-banner .phb-fade{background:linear-gradient(180deg, rgba(10,6,3,.15) 0%, rgba(10,6,3,.55) 48%, rgba(10,6,3,.94) 100%)}
   .page-hero-banner .phb-content{padding:22px 20px;justify-content:flex-end;max-width:100%}
@@ -261,14 +261,14 @@ footer{border-top:1px solid var(--border);padding:32px 5%;margin-top:60px}
 .fcontact a{font-size:13px;color:var(--cream2)}
 .fcopy{font-size:11px;color:var(--cream4)}
 
-@media(max-width:760px){
+@media(max-width:1024px){
   .nlinks{display:none}
   .plans{grid-template-columns:1fr 1fr}
   .promo-inner{flex-direction:column}
   .promo-deadline{text-align:left}
   .kupets-grid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:480px){
+@media(max-width:600px){
   .plans{grid-template-columns:1fr}
   .kupets-grid{grid-template-columns:1fr}
 }
@@ -305,7 +305,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%;margin-top:60px}
 .import-time{display:flex;align-items:center;gap:8px;background:rgba(232,160,48,.1);border:1px solid rgba(232,160,48,.2);border-radius:12px;padding:8px 14px}
 .import-time-num{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:900;color:var(--amber)}
 .import-time-text{font-size:11px;color:var(--cream2);line-height:1.4}
-@media(max-width:700px){.import-grid{grid-template-columns:1fr;gap:22px}.import-inner{padding:20px 18px}}
+@media(max-width:600px){.import-grid{grid-template-columns:1fr;gap:22px}.import-inner{padding:20px 18px}}
 
 
 /* КНОПКА КАБІНЕТ */
@@ -322,6 +322,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%;margin-top:60px}
 .page-hero-banner .phb-img{object-position:80% 50%}
 </style>
 <link rel="stylesheet" href="/css/clay3d.css">
+<link rel="stylesheet" href="/css/layout.css">
 </head>
 <body>
 
@@ -337,13 +338,20 @@ footer{border-top:1px solid var(--border);padding:32px 5%;margin-top:60px}
   <div class="nav-right"><button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути тему">🌙</button><a href="https://play.google.com/store/apps/details?id=ua.toloka.bazar&referrer=utm_source%3Dweb" class="ncta">GOOGLE PLAY →</a></div>
   </nav>
 
-<div class="page-hero-banner clay3d c3-figs">
-  <div class="phb-frame">
-    <img class="phb-img" src="img/clay3d/bg/sellers.webp" alt="" aria-hidden="true" loading="eager">
-    <img class="phb-img c3-fig" src="img/clay3d/fig/sellers.webp" alt="Панас — навчання, тарифи та оферта для продавців Базар Толока" loading="eager">
-    <div class="phb-fade"></div>
-    <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">0% комісії</span></div>
-    <div class="phb-content">
+<div class="c3-head clay3d c3-layered c3-hascap">
+  <div class="c3-frame">
+    <div class="c3-scene">
+      <picture>
+        <source media="(max-width:600px)" srcset="img/clay3d/hall-4x5.webp">
+        <img class="c3-art" src="img/clay3d/hall-21x9.webp" alt="Глиняний зал Базар Толока з ятками" loading="eager">
+      </picture>
+      <div class="c3-homefade"></div>
+      <div class="c3-stand"><img class="c3-hero" src="img/clay3d/panas-wave.webp" alt="Панас вітається" loading="eager"></div>
+      <img class="c3-prop" src="img/clay3d/prop-basket.webp" alt="" aria-hidden="true">
+      <img class="c3-prop c3-prop2" src="img/clay3d/prop-coins.webp" alt="" aria-hidden="true">
+      <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">0% комісії</span></div>
+    </div>
+    <div class="c3-slogan c3-cap phb-content">
       <div class="hero-chip">💰 Комісія 0% назавжди</div>
       <h1>Обери свій<br><span>рівень</span></h1>
       <p class="hero-sub">Базар дає те саме що OLX, Prom і Розетка разом — але без відсотку з продажів і без прихованих платежів.</p>

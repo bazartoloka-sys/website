@@ -96,7 +96,7 @@ img,svg{display:block; max-width:100%;}
 .hbanner-green:hover{box-shadow:0 0 0 2px rgba(46,204,142,.65),0 16px 40px rgba(46,204,142,.30)}
 .hbanner-amber:hover{box-shadow:0 0 0 2px rgba(232,160,48,.65),0 16px 40px rgba(232,160,48,.30)}
 .hbanner-ghost:hover{box-shadow:0 0 0 2px rgba(232,160,48,.45),0 16px 40px rgba(0,0,0,.40)}
-@media(max-width:520px){.hbanner{aspect-ratio:3.2/1}.hbanner-photo-body{padding:14px 16px}}
+@media(max-width:600px){.hbanner{aspect-ratio:3.2/1}.hbanner-photo-body{padding:14px 16px}}
 
 /* ── NAV ───────────────────────────────────────────────── */
 .nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:13px 5%;background:rgba(26,15,8,.97);border-bottom:1px solid var(--aborder);backdrop-filter:blur(10px)}
@@ -107,7 +107,7 @@ img,svg{display:block; max-width:100%;}
 .nlinks a:hover,.nlinks a.active{color:var(--green)}
 .ncta{background:var(--green);color:#05200F;font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;padding:9px 18px;border-radius:100px;transition:opacity .2s}
 .ncta:hover{opacity:.88}
-@media(max-width:860px){.nlinks{display:none}}
+@media(max-width:1024px){.nlinks{display:none}}
 
 /* ── BANNER ────────────────────────────────────────────── */
 .site-banner{width:100%;overflow:hidden;line-height:0}
@@ -254,7 +254,7 @@ footer{border-top:1px solid var(--hairline);padding:40px 5% 32px}
 .fcontact a{font-size:12.5px;color:var(--cream3)}
 .fcopy{font-size:11.5px;color:var(--cream3)}
 
-@media (max-width: 860px){
+@media(max-width:1024px){
   .hero-grid{ grid-template-columns:1fr; }
   .life-visual{ margin-top:24px; max-width:240px; }
   .steps{ grid-template-columns:1fr 1fr; }
@@ -263,6 +263,7 @@ footer{border-top:1px solid var(--hairline);padding:40px 5% 32px}
 }
 </style>
 <link rel="stylesheet" href="/css/clay3d.css">
+<link rel="stylesheet" href="/css/layout.css">
 </head>
 <body>
 
@@ -284,18 +285,20 @@ footer{border-top:1px solid var(--hairline);padding:40px 5% 32px}
   </div>
 </nav>
 
-<div class="site-banner clay3d c3-layered c3-top">
+<div class="c3-head clay3d c3-layered">
   <div class="c3-frame">
-  <picture>
-    <source media="(max-width:640px)" srcset="img/clay3d/hall-4x5.webp">
-    <img class="c3-art" src="img/clay3d/hall-21x9.webp" alt="Глиняний зал Базар Толока з ятками" loading="eager">
-  </picture>
-  <div class="c3-homefade"></div>
-  <div class="c3-stand"><img class="c3-hero" src="img/clay3d/panas-wave.webp" alt="Панас вітається" loading="eager"></div>
-  <img class="c3-prop" src="img/clay3d/prop-basket.webp" alt="" aria-hidden="true">
-  <img class="c3-prop c3-prop2" src="img/clay3d/prop-coins.webp" alt="" aria-hidden="true">
-  <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">0% комісії</span><span class="c3-chip p2">150 ₴ ✓ ФОП</span><span class="c3-chip r p3">● LIVE</span></div>
-  <div class="c3-slogan"><div class="c3-brand">Базар Толока</div><div class="c3-motto">Разом ми зможемо <b>більше!</b></div></div>
+    <div class="c3-scene">
+      <picture>
+        <source media="(max-width:600px)" srcset="img/clay3d/hall-4x5.webp">
+        <img class="c3-art" src="img/clay3d/hall-21x9.webp" alt="Глиняний зал Базар Толока з ятками" loading="eager">
+      </picture>
+      <div class="c3-homefade"></div>
+      <div class="c3-stand"><img class="c3-hero" src="img/clay3d/panas-wave.webp" alt="Панас вітається" loading="eager"></div>
+      <img class="c3-prop" src="img/clay3d/prop-basket.webp" alt="" aria-hidden="true">
+      <img class="c3-prop c3-prop2" src="img/clay3d/prop-coins.webp" alt="" aria-hidden="true">
+      <div class="c3-chips" aria-hidden="true"><span class="c3-chip g p1">0% комісії</span><span class="c3-chip p2">150 ₴ ✓ ФОП</span><span class="c3-chip r p3">● LIVE</span></div>
+    </div>
+    <div class="c3-slogan"><div class="c3-brand">Базар Толока</div><div class="c3-motto">Разом ми зможемо <b>більше!</b></div></div>
   </div>
 </div>
 

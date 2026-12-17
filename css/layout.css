@@ -1,0 +1,49 @@
+/* Єдиний стандарт верстки для всіх сторінок (17.12.2026).
+   Три екрани: телефон до 600px, планшет до 1024px, компʼютер ширше.
+   Підключається останнім у <head>, тому перекриває старі правила сторінок з тією ж вагою. */
+
+/* ---- Ширина контенту: 1200px усюди, текст статей 800px ---- */
+.ld-wrap,.sh,.promo-banner,.tabs-inner{max-width:1200px}
+
+/* ---- Меню: на планшеті посилання другим рядком з прокруткою, на телефоні сховані ---- */
+@media(max-width:1024px){
+  .nav{flex-wrap:wrap;row-gap:10px}
+  .nlinks{display:flex;order:3;width:100%;overflow-x:auto;gap:20px;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nlinks::-webkit-scrollbar{display:none}
+  .nlinks a{white-space:nowrap}
+}
+@media(max-width:600px){
+  .nlinks{display:none}
+}
+
+/* ---- Сітки карток: компʼютер 3 або 4 в ряд, планшет 2, телефон 1 ---- */
+/* Компʼютер: там, де кількість у ряду «плавала» від ширини, тепер вона стала */
+.ld-pains,.ld-steps,.blog-grid,.promos-grid,.rules-grid,.tech-grid{grid-template-columns:repeat(3,1fr)}
+.ld-cards,.cost-grid{grid-template-columns:repeat(4,1fr)}
+.tiktok-stats{grid-template-columns:repeat(4,1fr)}
+
+/* Планшет */
+@media(max-width:1024px){
+  .value-cards,.ld-pains,.ld-cards,.ld-steps,.cost-grid,.blog-grid,.promos-grid,.rules-grid,.tech-grid,
+  .steps,.steps.cols-2,.tips,.plans,.kupets-grid,.sh-steps,.sh-from-grid,
+  .compare-grid,.ol-row,.features,.buyers,.vs-block,.grid2,.trow,.import-grid,.role-features-grid,.nav-cards-grid,
+  .tracks,.benefits-grid,.job-body,.qa-grid,.contacts,.values-grid,.why-grid,.features-grid,
+  .ld-form,.form-grid,.pz-form{grid-template-columns:repeat(2,1fr)}
+  /* непарна остання картка — на весь ряд, щоб не висіла сама */
+  .value-cards>:last-child:nth-child(odd),.ld-pains>:last-child:nth-child(odd),.ld-cards>:last-child:nth-child(odd),
+  .ld-steps>:last-child:nth-child(odd),.cost-grid>:last-child:nth-child(odd),.promos-grid>:last-child:nth-child(odd),
+  .rules-grid>:last-child:nth-child(odd),.tech-grid>:last-child:nth-child(odd),.steps>:last-child:nth-child(odd),
+  .tips>:last-child:nth-child(odd),.plans>:last-child:nth-child(odd),.kupets-grid>:last-child:nth-child(odd),
+  .sh-steps>:last-child:nth-child(odd),.sh-from-grid>:last-child:nth-child(odd){grid-column:1/-1}
+  /* цифри (статистика) — по 2 */
+  .stats-band,.stats-row,.it-stats,.istats,.tiktok-stats{grid-template-columns:repeat(2,1fr)}
+}
+/* Телефон */
+@media(max-width:600px){
+  .value-cards,.ld-pains,.ld-cards,.ld-steps,.cost-grid,.blog-grid,.promos-grid,.rules-grid,.tech-grid,
+  .steps,.steps.cols-2,.tips,.plans,.kupets-grid,.sh-steps,.sh-from-grid,
+  .compare-grid,.ol-row,.features,.buyers,.vs-block,.grid2,.trow,.import-grid,.role-features-grid,.nav-cards-grid,
+  .tracks,.benefits-grid,.job-body,.qa-grid,.contacts,.values-grid,.why-grid,.features-grid,
+  .ld-form,.form-grid,.pz-form{grid-template-columns:1fr}
+  .stats-band,.stats-row,.it-stats,.istats,.tiktok-stats{grid-template-columns:repeat(2,1fr)}
+}
