@@ -54,3 +54,5 @@
 .gl-call-s{font-size:15px;line-height:1.5;opacity:.85;margin:0 auto 16px;max-width:460px}
 .sh .gl-call{margin:28px auto}
 @media(max-width:600px){.gl-call{margin:32px auto}}
+.gl-call-own{font-size:12px;opacity:.6;margin:12px 0 0}
+.gl-call-own a{color:inherit;text-decoration:underline}
