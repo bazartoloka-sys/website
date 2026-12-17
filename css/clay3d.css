@@ -239,3 +239,5 @@
   .sc-head .sc-h1,.sc-head .sc-h1only{position:static!important;width:auto;height:auto;margin:0 0 10px;overflow:visible;clip:auto;white-space:normal}
   .sc-head .sc-h1only{padding:16px 20px 22px;margin:0}
 }
+/* Заголовок під сценою: на компʼютері й планшеті він уже намальований на картинці (17.12.2026) */
+@media(min-width:601px){.sc-h1v{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
