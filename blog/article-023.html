@@ -157,7 +157,7 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 <link rel="stylesheet" href="/css/clay3d.css">
 <link rel="stylesheet" href="/css/layout.css">
 </head>
-<body>
+<body><!--email_off-->
 
 <nav class="nav">
   <a href="/" class="nlogo">БАЗАР<b>.</b></a>
@@ -308,5 +308,5 @@ footer{border-top:1px solid var(--border);padding:32px 5%}
 function shareArticle(platform){const url=window.location.href;const title=document.title;if(platform==='telegram'){window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title));}else if(platform==='viber'){window.open('viber://forward?text='+encodeURIComponent(title+' '+url));}else if(platform==='copy'){navigator.clipboard.writeText(url).then(()=>{const btn=event.target;btn.textContent='✅ Скопійовано!';setTimeout(()=>btn.textContent='🔗 Скопіювати посилання',2000);});}}
 </script>
 <script src="/js/clay3d.js" defer></script>
-</body>
+<!--/email_off--></body>
 </html>
