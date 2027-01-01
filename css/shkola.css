@@ -178,3 +178,6 @@ footer{border-top:1px solid var(--border);padding:32px 5%;margin-top:64px}
 .sk-pic img{display:block;width:100%;height:100%;object-fit:cover}
 .sk-pic.wide{aspect-ratio:21/9}.sk-pic.sq{aspect-ratio:1/1}.sk-pic.land{aspect-ratio:4/3}
 @media(max-width:600px){.sk-pic.wide{aspect-ratio:4/5}.sk-pic{border-radius:18px}}
+.sk-zone.shot{grid-template-columns:1fr;gap:18px}
+.sk-pic.shot{aspect-ratio:auto;background:#fff;border:1px solid var(--border)}
+.sk-pic.shot img{height:auto;object-fit:contain}
