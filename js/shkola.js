@@ -39,3 +39,11 @@
     rv.forEach(function(el){io.observe(el);});
   } else rv.forEach(function(el){el.classList.add('on');});
 })();
+/* Кнопка «Скопіювати» біля готових промптів */
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.sk-copy');if(!b)return;
+  var t=b.parentNode.querySelector('p').textContent;
+  function ok(){b.textContent='Скопійовано ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Скопіювати';b.classList.remove('ok');},2000);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){b.textContent='Виділіть текст вручну';});}
+  else{b.textContent='Виділіть текст вручну';}
+});
