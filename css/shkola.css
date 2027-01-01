@@ -1,0 +1,183 @@
+/* Школа продавців Базар Толока (01.01.2027). Спільний шаблон для головної школи й усіх уроків.
+   Стандарт: телефон ≤600, планшет ≤1024, контент 1200, текст уроку 800. */
+:root{--clay:#1A0F08;--clay2:#261508;--clay3:#321C0A;--green:#2ECC8E;--amber:#E8A030;--cream:#F5E6C8;--cream2:#B89060;--cream3:#7A6040;--cream4:#4A3828;--red:#E24B4A;--blue:#4A9FE0;--border:rgba(245,230,200,.08);--gborder:rgba(46,204,142,.25);--aborder:rgba(232,160,48,.25)}
+:root[data-theme="light"]{--clay:#F5E6C8;--clay2:#EFD9B0;--clay3:#E6C898;--green:#1FA670;--amber:#B8700C;--cream:#2A1810;--cream2:#5A3318;--cream3:#735030;--cream4:#8B6440;--blue:#2670A8;--border:rgba(26,15,8,.12);--gborder:rgba(31,166,112,.32);--aborder:rgba(184,112,12,.32)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--clay);color:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .4s ease,color .4s ease;line-height:1.6}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#F5E6C8 0%,#EBD5A8 100%);background-attachment:fixed}
+a{text-decoration:none;color:inherit}
+/* МЕНЮ — як на всіх сторінках */
+.nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:13px 5%;background:rgba(26,15,8,.97);border-bottom:1px solid var(--aborder);backdrop-filter:blur(10px)}
+:root[data-theme="light"] .nav{background:rgba(245,230,200,.94)}
+.nlogo{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:900;letter-spacing:3px;color:var(--cream)}
+.nlogo b{color:var(--amber)}
+.nlinks{display:flex;gap:22px}
+.nlinks a{font-size:12px;color:var(--cream2);font-weight:700;transition:color .2s}
+.nlinks a:hover{color:var(--green)}
+.nav-right{display:flex;align-items:center}
+.ncta{background:var(--green);color:#05200F;font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;padding:9px 18px;border-radius:100px}
+.theme-toggle{background:transparent;border:1px solid var(--aborder);color:var(--cream2);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;margin-right:10px;padding:0}
+@media(max-width:600px){.nlinks{display:none}.ncta{font-size:9px;padding:8px 12px}}
+/* КВАДРАТ ПІД МАЙБУТНЮ СЦЕНУ: рамка з підписом, яка сцена тут буде */
+.sk-scene{position:relative;border:2px dashed var(--aborder);border-radius:24px;background:repeating-linear-gradient(135deg,rgba(232,160,48,.04) 0 14px,transparent 14px 28px);display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;color:var(--cream2);overflow:hidden}
+.sk-scene .sk-tag{position:absolute;top:12px;left:14px;font-family:'Unbounded',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;color:var(--amber);background:rgba(232,160,48,.12);border:1px solid var(--aborder);padding:4px 10px;border-radius:100px}
+.sk-scene .sk-note{max-width:460px;font-size:14px;line-height:1.55}
+.sk-scene .sk-note b{display:block;color:var(--cream);font-size:15px;margin-bottom:6px}
+.sk-scene .sk-note i{display:block;font-style:normal;font-size:12px;color:var(--cream3);margin-top:8px}
+.sk-scene.wide{aspect-ratio:21/9}
+.sk-scene.sq{aspect-ratio:1/1}
+.sk-scene.land{aspect-ratio:4/3}
+.sk-scene.video{aspect-ratio:16/9;border-color:var(--gborder);background:repeating-linear-gradient(135deg,rgba(46,204,142,.04) 0 14px,transparent 14px 28px)}
+.sk-scene.video .sk-tag{color:var(--green);background:rgba(46,204,142,.12);border-color:var(--gborder)}
+@media(max-width:600px){.sk-scene.wide{aspect-ratio:4/5}.sk-scene{border-radius:18px}}
+/* ОБКЛАДИНКА (шапка школи й уроку) */
+.sk-cover{max-width:1200px;margin:0 auto;padding:28px 5% 0}
+.sk-cover-text{padding:26px 0 8px;max-width:800px}
+.sk-crumbs{font-size:12px;color:var(--cream3);margin-bottom:14px}
+.sk-crumbs a{color:var(--cream3)}
+.sk-crumbs a:hover{color:var(--green)}
+.sk-kicker{display:inline-flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sk-kicker span{font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 12px;border-radius:100px;border:1px solid var(--border);color:var(--cream2);background:rgba(245,230,200,.04)}
+.sk-kicker span.hot{color:var(--amber);border-color:var(--aborder);background:rgba(232,160,48,.08)}
+.sk-h1{font-family:'Unbounded',sans-serif;font-size:clamp(28px,5vw,52px);font-weight:900;line-height:1.08;letter-spacing:-1px;margin-bottom:14px}
+.sk-h1 span{color:var(--amber)}
+.sk-lead{font-size:clamp(15px,1.6vw,18px);color:var(--cream2);max-width:680px}
+.sk-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sk-btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#05200F;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;letter-spacing:.4px;padding:13px 22px;border-radius:100px;border:0;cursor:pointer;transition:transform .15s,opacity .2s}
+.sk-btn:hover{transform:translateY(-2px);opacity:.92}
+.sk-btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--border)}
+.sk-btn.amber{background:var(--amber);color:#1A0800}
+/* ПРОГРЕС */
+.sk-progress{margin-top:22px;max-width:520px}
+.sk-progress-top{display:flex;justify-content:space-between;font-size:13px;color:var(--cream2);margin-bottom:6px}
+.sk-progress-top b{color:var(--green)}
+.sk-bar{height:10px;border-radius:100px;background:var(--clay3);overflow:hidden;border:1px solid var(--border)}
+.sk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--amber));border-radius:100px;transition:width .6s ease}
+/* СЕКЦІЇ */
+.sk-wrap{max-width:1200px;margin:0 auto;padding:0 5%}
+.sk-sec{padding:56px 0}
+.sk-label{font-size:10px;font-weight:700;letter-spacing:3px;color:var(--cream3);text-transform:uppercase;margin-bottom:8px}
+.sk-h2{font-family:'Unbounded',sans-serif;font-size:clamp(20px,3.2vw,32px);font-weight:900;line-height:1.2;margin-bottom:18px}
+.sk-h2 span{color:var(--green)}
+.sk-p{color:var(--cream2);font-size:16px;max-width:800px;margin-bottom:12px}
+/* ЯК УЧИМОСЯ: три правила */
+.sk-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sk-rule{background:var(--clay2);border:1px solid var(--border);border-radius:20px;padding:22px}
+.sk-rule em{font-style:normal;font-family:'Unbounded',sans-serif;font-size:26px;font-weight:900;color:var(--amber);display:block;margin-bottom:8px}
+.sk-rule b{display:block;color:var(--cream);margin-bottom:4px;font-size:16px}
+.sk-rule span{color:var(--cream3);font-size:14px}
+/* ШЛЯХИ: кому який трек */
+.sk-paths{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sk-path{display:block;border:1px solid var(--border);border-radius:18px;padding:18px;background:rgba(245,230,200,.03);transition:border-color .2s,transform .2s}
+.sk-path:hover{border-color:var(--green);transform:translateY(-3px)}
+.sk-path small{display:block;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--cream3);text-transform:uppercase;margin-bottom:6px}
+.sk-path b{display:block;font-family:'Unbounded',sans-serif;font-size:14px;line-height:1.3;margin-bottom:6px}
+.sk-path span{font-size:13px;color:var(--cream3)}
+/* КУРС: журнальний розворот (картинка + текст, по черзі зліва/справа) */
+.sk-course{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:48px 0;border-top:1px solid var(--border)}
+.sk-course:nth-of-type(even) .sk-course-art{order:2}
+.sk-num{font-family:'Unbounded',sans-serif;font-size:64px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--amber);margin-bottom:6px}
+.sk-course h3{font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.4vw,26px);font-weight:900;line-height:1.2;margin-bottom:8px}
+.sk-for{font-size:14px;color:var(--cream3);margin-bottom:16px}
+.sk-lessons{list-style:none;display:flex;flex-direction:column;gap:8px}
+.sk-lessons a,.sk-lessons .sk-l{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--clay2);border:1px solid var(--border);transition:border-color .2s}
+.sk-lessons a:hover{border-color:var(--green)}
+.sk-lessons .sk-i{flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;background:var(--clay3);color:var(--cream2);border:1px solid var(--border)}
+.sk-lessons .done .sk-i{background:var(--green);color:#05200F;border-color:var(--green)}
+.sk-lessons .sk-t{flex:1;font-size:14px;line-height:1.4}
+.sk-lessons .sk-t small{display:block;font-size:12px;color:var(--cream3)}
+.sk-lessons .sk-go{font-size:12px;font-weight:700;color:var(--green);white-space:nowrap}
+.sk-teaser{border:1px dashed var(--aborder);border-radius:22px;padding:24px;background:rgba(232,160,48,.05)}
+.sk-teaser .sk-chip{display:inline-block;font-size:11px;font-weight:700;color:var(--amber);border:1px solid var(--aborder);border-radius:100px;padding:4px 12px;margin-bottom:10px}
+/* УРОК: текст 800 */
+.sk-article{max-width:800px;margin:0 auto;padding:0 5%}
+.sk-article .sk-h2{margin-top:8px}
+.sk-zone{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:40px 0;border-top:1px solid var(--border)}
+.sk-zone:nth-of-type(even) .sk-scene{order:2}
+.sk-zone h3{font-family:'Unbounded',sans-serif;font-size:clamp(17px,2vw,22px);font-weight:900;margin-bottom:10px}
+.sk-zone h3 em{font-style:normal;color:var(--amber);margin-right:6px}
+.sk-zone p{color:var(--cream2);font-size:15px;margin-bottom:10px}
+.sk-zone ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.sk-zone li{font-size:14px;color:var(--cream2);padding-left:20px;position:relative}
+.sk-zone li::before{content:'';position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.sk-note-box{border-left:3px solid var(--green);background:rgba(46,204,142,.06);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--cream2);margin-top:12px}
+.sk-note-box b{color:var(--cream)}
+.sk-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.sk-mini div{background:var(--clay2);border:1px solid var(--border);border-radius:16px;padding:16px}
+.sk-mini b{display:block;margin-bottom:4px}
+.sk-mini span{font-size:13px;color:var(--cream3)}
+/* ДІЯ УРОКУ */
+.sk-action{margin:48px auto 0;max-width:800px;border:2px solid var(--green);border-radius:26px;padding:28px;background:linear-gradient(135deg,rgba(46,204,142,.08),var(--clay2))}
+.sk-action .sk-label{color:var(--green)}
+.sk-action h2{font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.6vw,26px);font-weight:900;margin-bottom:10px}
+.sk-action ol{margin:0 0 18px 20px;color:var(--cream2);font-size:15px}
+.sk-action ol li{margin-bottom:4px}
+/* ЧЕК-ЛИСТ */
+.sk-check{max-width:800px;margin:28px auto 0;background:var(--clay2);border:1px solid var(--border);border-radius:22px;padding:24px}
+.sk-check h2{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:900;margin-bottom:12px}
+.sk-check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;font-size:15px;color:var(--cream2)}
+.sk-check label:last-of-type{border-bottom:0}
+.sk-check input{appearance:none;-webkit-appearance:none;flex:0 0 24px;height:24px;border-radius:8px;border:2px solid var(--cream3);margin-top:1px;cursor:pointer;display:grid;place-content:center;background:transparent}
+.sk-check input:checked{background:var(--green);border-color:var(--green)}
+.sk-check input:checked::after{content:'✓';color:#05200F;font-weight:900;font-size:14px}
+.sk-check input:checked+span{color:var(--cream);text-decoration:line-through;text-decoration-color:var(--green)}
+.sk-done-msg{display:none;margin-top:14px;font-weight:700;color:var(--green)}
+.sk-check.all .sk-done-msg{display:block}
+/* ПЕРЕХОДИ МІЖ УРОКАМИ */
+.sk-pager{max-width:1200px;margin:56px auto 0;padding:0 5%;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sk-pager a{display:block;border:1px solid var(--border);border-radius:22px;padding:22px;background:var(--clay2);transition:border-color .2s,transform .2s}
+.sk-pager a:hover{border-color:var(--green);transform:translateY(-3px)}
+.sk-pager small{display:block;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--cream3);text-transform:uppercase;margin-bottom:6px}
+.sk-pager b{font-family:'Unbounded',sans-serif;font-size:15px;line-height:1.3}
+.sk-pager .next{text-align:right}
+.sk-pager .next b{color:var(--green)}
+/* ПОСИЛАННЯ */
+.sk-links{display:flex;flex-wrap:wrap;gap:8px}
+.sk-links a{padding:9px 16px;border-radius:100px;border:1px solid var(--border);color:var(--cream2);font-size:13px}
+.sk-links a:hover{border-color:var(--green);color:var(--green)}
+/* Поява блоків при прокрутці (журнальний перехід) */
+.sk-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.sk-reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.sk-reveal{opacity:1;transform:none;transition:none}}
+/* ПІДВАЛ */
+footer{border-top:1px solid var(--border);padding:32px 5%;margin-top:64px}
+.foot-inner{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.flogo{font-family:'Unbounded',sans-serif;font-size:20px;font-weight:900;letter-spacing:3px}
+.flogo b{color:var(--amber)}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.flinks a{font-size:12px;color:var(--cream3)}
+.flinks a:hover{color:var(--cream)}
+.fcopy{font-size:11px;color:var(--cream4)}
+/* ПЛАНШЕТ */
+@media(max-width:1024px){
+  .sk-paths{grid-template-columns:repeat(2,1fr)}
+  .sk-rules{grid-template-columns:repeat(3,1fr)}
+  .sk-course{gap:24px}
+  .sk-mini{grid-template-columns:repeat(3,1fr)}
+}
+/* ТЕЛЕФОН */
+@media(max-width:600px){
+  .sk-rules,.sk-paths,.sk-mini,.sk-pager{grid-template-columns:1fr}
+  .sk-course,.sk-zone{grid-template-columns:1fr;gap:18px;padding:32px 0}
+  .sk-course:nth-of-type(even) .sk-course-art,.sk-zone:nth-of-type(even) .sk-scene{order:0}
+  .sk-sec{padding:40px 0}
+  .sk-num{font-size:48px}
+  .sk-pager .next{text-align:left}
+  .sk-action,.sk-check{padding:20px}
+}
+/* ГОТОВІ ПРОМПТИ: текст + кнопка «Скопіювати» */
+.sk-prompts{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.sk-prompt{background:var(--clay2);border:1px solid var(--border);border-radius:16px;padding:16px}
+.sk-prompt b{display:block;font-size:13px;color:var(--amber);margin-bottom:6px}
+.sk-prompt p{font-size:15px;color:var(--cream);margin:0 0 10px;line-height:1.55}
+.sk-copy{font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;letter-spacing:.4px;padding:9px 14px;border-radius:100px;border:1px solid var(--gborder);background:transparent;color:var(--green);cursor:pointer;min-height:36px}
+.sk-copy.ok{background:var(--green);color:#05200F}
+/* Готові сцени на місці рамок */
+.sk-pic{display:block;width:100%;border-radius:24px;overflow:hidden;background:var(--clay2)}
+.sk-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.sk-pic.wide{aspect-ratio:21/9}.sk-pic.sq{aspect-ratio:1/1}.sk-pic.land{aspect-ratio:4/3}
+@media(max-width:600px){.sk-pic.wide{aspect-ratio:4/5}.sk-pic{border-radius:18px}}
+.sk-zone.shot{grid-template-columns:1fr;gap:18px}
+.sk-pic.shot{aspect-ratio:auto;background:#fff;border:1px solid var(--border)}
+.sk-pic.shot img{height:auto;object-fit:contain}

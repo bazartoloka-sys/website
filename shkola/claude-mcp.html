@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude MCP для продавця Базар Толока: підключаємо ШІ-менеджера за 2 хвилини</title>
+<meta name="description" content="Урок 3 Школи продавців Базар Толока: як підключити Claude до кабінету через MCP-конектор. Claude бачить ваші магазини, товари й замовлення, а зміни готує чернетками, які ви підтверджуєте.">
+<meta property="og:title" content="Claude MCP для продавця Базар Толока: підключаємо ШІ-менеджера за 2 хвилини">
+<meta property="og:description" content="Урок 3 Школи продавців Базар Толока: як підключити Claude до кабінету через MCP-конектор. Claude бачить ваші магазини, товари й замовлення, а зміни готує чернетками, які ви підтверджуєте.">
+<meta property="og:url" content="https://bazar.in.ua/shkola/claude-mcp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Базар Толока">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="https://bazar.in.ua/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Базар Толока — український відео-маркетплейс">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bazar.in.ua/shkola/claude-mcp">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Підключення Claude MCP за 2 хвилини",
+ "description": "Урок 3 Школи продавців Базар Толока: як підключити Claude до кабінету через MCP-конектор. Claude бачить ваші магазини, товари й замовлення, а зміни готує чернетками, які ви підтверджуєте.",
+ "url": "https://bazar.in.ua/shkola/claude-mcp",
+ "inLanguage": "uk",
+ "learningResourceType": "Lesson",
+ "timeRequired": "PT2M",
+ "isAccessibleForFree": true,
+ "educationalLevel": "Beginner",
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Школа продавців Базар Толока",
+  "url": "https://bazar.in.ua/shkola/"
+ },
+ "provider": {
+  "@type": "Organization",
+  "name": "Базар Толока",
+  "url": "https://bazar.in.ua/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Головна",
+   "item": "https://bazar.in.ua/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Школа продавців",
+   "item": "https://bazar.in.ua/shkola/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Claude MCP за 2 хвилини",
+   "item": "https://bazar.in.ua/shkola/claude-mcp"
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Nunito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F5X711EZGE"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F5X711EZGE');</script>
+<link rel="stylesheet" href="/css/shkola.css">
+<link rel="stylesheet" href="/css/layout.css">
+</head>
+<body>
+<nav class="nav">
+  <a href="/" class="nlogo">БАЗАР<b>.</b></a>
+  <div class="nlinks">
+    <a href="/">Головна</a>
+    <a href="/upgrade">Тарифи</a>
+    <a href="/efiry">Ефіри</a>
+    <a href="/blog">Блог</a>
+    <a href="/about">Про нас</a>
+    <a href="/support">Підтримка</a>
+  </div>
+  <div class="nav-right"><button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути тему">🌙</button><a href="https://play.google.com/store/apps/details?id=ua.toloka.bazar&amp;referrer=utm_source%3Dweb" class="ncta">GOOGLE PLAY →</a></div>
+</nav>
+<header class="sk-cover">
+  <picture class="sk-pic wide"><source media="(max-width:600px)" srcset="/img/shkola/f15-l3-cover-m.webp"><img src="/img/shkola/f15-l3-cover.webp" alt="Панас знайомиться з помічником" loading="lazy"></picture>
+  <div class="sk-cover-text">
+    <nav class="sk-crumbs" aria-label="Навігація"><a href="/">Головна</a> › <a href="/shkola/">Школа продавців</a> › <a href="/shkola/#kurs-0">Курс 0</a> › Claude MCP за 2 хвилини</nav>
+    <div class="sk-kicker"><span class="hot">Курс 0 · Урок 5 з 5</span><span>2 хв читання</span><span>Дія: підключити Claude</span></div>
+    <h1 class="sk-h1">Claude за 2 хвилини: <span>ваш ШІ-менеджер</span></h1>
+    <p class="sk-lead">Claude — це помічник, який знає ваш магазин: товари, ціни, замовлення. Ви пишете йому звичайними словами, а він шукає, рахує й готує зміни.</p>
+  </div>
+</header>
+<main>
+<div class="sk-article">
+  <section class="sk-sec sk-reveal" style="padding-bottom:20px">
+    <p class="sk-p">Підключення робиться один раз через MCP-конектор Базару. MCP — це спосіб, яким Claude безпечно заходить у ваш кабінет і бачить тільки ваші дані.</p>
+    <div class="sk-scene video" role="img" aria-label="Скринкаст: підключаємо Claude"><span class="sk-tag">ВІДЕО · 40–60 с</span><div class="sk-note"><b>Скринкаст: підключаємо Claude</b>Запис екрана: кабінет → адреса конектора → Claude → Налаштування → Конектори → додати → вхід акаунтом Базару → перше питання.</div></div>
+  </section>
+  <section class="sk-zone sk-reveal">
+    <picture class="sk-pic sq"><img src="/img/shkola/f16-sees.webp" alt="Помічник за прилавком" loading="lazy"></picture>
+    <div><h3><em>01</em>Що бачить Claude</h3><ul><li>Ваші магазини й товари.</li><li>Замовлення та їхні статуси.</li><li>Чернетки й журнал змін.</li></ul></div>
+  </section>
+  <section class="sk-zone sk-reveal">
+    <picture class="sk-pic sq"><img src="/img/shkola/f17-plug.webp" alt="Вилка в розетку" loading="lazy"></picture>
+    <div><h3><em>02</em>Як підключити</h3><ul><li>Скопіюйте адресу конектора Базару в кабінеті.</li><li>У Claude відкрийте Налаштування → Конектори → Додати власний конектор.</li><li>Вставте адресу й увійдіть акаунтом Базару.</li></ul></div>
+  </section>
+  <section class="sk-zone sk-reveal">
+    <picture class="sk-pic sq"><img src="/img/shkola/f18-safe.webp" alt="Ворона з ключем" loading="lazy"></picture>
+    <div><h3><em>03</em>Останнє слово за вами</h3><p>Claude нічого не змінює сам. Усі правки він готує чернетками, а ви підтверджуєте їх у кабінеті одним натиском.</p><div class="sk-prompts"><div class="sk-prompt"><b>Перше питання</b><p>Покажи мої магазини й останні п'ять замовлень зі статусами.</p><button class="sk-copy" type="button">Скопіювати</button></div></div></div>
+  </section>
+  
+</div>
+
+<section class="sk-action sk-reveal">
+  <div class="sk-label">Дія уроку</div>
+  <h2>Зробіть зараз: підключіть Claude</h2>
+  <ol><li>Відкрийте кабінет і скопіюйте адресу конектора.</li><li>Додайте конектор у Claude і увійдіть.</li><li>Спитайте: «Покажи мої магазини й останні замовлення».</li></ol>
+  <div class="sk-btns"><a class="sk-btn" href="https://cabinet.bazar.in.ua" target="_blank" rel="noopener">Відкрити кабінет →</a><a class="sk-btn ghost" href="/shkola/#trek-3">Трек 3: автопілот</a></div>
+</section>
+
+<section class="sk-check sk-reveal" data-lesson="claude-mcp">
+  <h2>Чек-лист уроку</h2>
+  <label><input type="checkbox"><span>Я підключив(-ла) конектор Базару в Claude.</span></label><label><input type="checkbox"><span>Claude показав мої магазини й замовлення.</span></label><label><input type="checkbox"><span>Я знаю, що зміни Claude приходять чернетками на моє підтвердження.</span></label>
+  <div class="sk-done-msg">✓ Урок пройдено! Наступний урок: Ідеальна картка з відео.</div>
+</section>
+</main>
+<nav class="sk-pager" aria-label="Уроки">
+  <a href="/shkola/gamanets-i-bonusy"><small>← Попередній урок</small><b>Гаманець і бонуси</b></a>
+  <a class="next" href="/shkola/kartka-z-video"><small>Трек 1 · урок 1 →</small><b>Ідеальна картка з відео</b></a>
+</nav>
+<footer>
+  <div class="foot-inner">
+    <div class="flogo">БАЗАР<b>.</b></div>
+    <div class="flinks">
+      <a href="/">Головна</a>
+      <a href="/blog">Блог</a>
+      <a href="/efiry">Ефіри</a>
+      <a href="/upgrade">Тарифи</a>
+      <a href="/shkola/">Школа продавців</a>
+      <a href="/partners">Партнерам</a>
+      <a href="/sales">Акції</a>
+      <a href="/jobs">Вакансії</a>
+      <a href="/privacy">Конфіденційність</a>
+      <a href="/terms">Умови</a>
+      <a href="/offer">Оферта</a>
+      <a href="/support">Підтримка</a>
+    </div>
+    <div class="fcopy">© 2026 Базар Толока · Зроблено в Україні 🇺🇦</div>
+  </div>
+</footer>
+<script src="/js/shkola.js" defer></script>
+</body>
+</html>
